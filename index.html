@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>정통 16성향 테스트</title>
+<style>
+  /* MP-MINI-START : 미니앱 전용 (워드프레스용 빌드에서는 제거) */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f7f3ea;
+  }
+  @media (prefers-color-scheme: dark) {
+    html, body { background: #161a20; }
+  }
+  /* MP-MINI-END */
+
+  #mp-mbti-app, #mp-mbti-app * { box-sizing: border-box; }
+  #mp-mbti-app {
+    --paper: #f7f3ea;
+    --paper-2: #efe9dc;
+    --paper-3: #e6dfcd;
+    --ink: #1a222d;
+    --ink-2: #4b5565;
+    --ink-3: #8a919d;
+    --line: #ddd5c4;
+    --line-2: #cbc3b1;
+    --accent: #2c5b50;
+    --accent-soft: #dde8e2;
+    --clay: #a95c3a;
+    --btn-bg: #244e45;
+    --btn-fg: #f7f3ea;
+    --ei: #2f6a8c;
+    --sn: #96742c;
+    --tf: #9c4a45;
+    --jp: #4a6a50;
+    --at: #7d4d66;
+    --f-ni: #2f6a8c;
+    --f-ne: #5b95b4;
+    --f-si: #8c7433;
+    --f-se: #bf9a4e;
+    --f-ti: #9c4a45;
+    --f-te: #c06a56;
+    --f-fi: #6a4a7d;
+    --f-fe: #9b76ad;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px 20px calc(28px + env(safe-area-inset-bottom));
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.62;
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-color-scheme: dark) {
+    #mp-mbti-app {
+      --paper: #161a20;
+      --paper-2: #1e242c;
+      --paper-3: #262d36;
+      --ink: #edf0f3;
+      --ink-2: #b9c1cb;
+      --ink-3: #7e8794;
+      --line: #2c333c;
+      --line-2: #3a424d;
+      --accent: #8fc4b2;
+      --accent-soft: #20302c;
+      --clay: #d08b66;
+      --btn-bg: #8fc4b2;
+      --btn-fg: #10161a;
+      --ei: #7aa9c9;
+      --sn: #c9a75f;
+      --tf: #cd8580;
+      --jp: #84ad8a;
+      --at: #c79ab0;
+      --f-ni: #7fb0cd;
+      --f-ne: #9cc6de;
+      --f-si: #c9a75f;
+      --f-se: #e0c184;
+      --f-ti: #d9938c;
+      --f-te: #e8b09d;
+      --f-fi: #b69ac9;
+      --f-fe: #cbb0dd;
+    }
+  }
+
+  #mp-mbti-app [hidden] { display: none !important; }
+  #mp-mbti-app h1, #mp-mbti-app h2, #mp-mbti-app h3, #mp-mbti-app p, #mp-mbti-app ol, #mp-mbti-app ul, #mp-mbti-app li {
+    margin: 0;
+    padding: 0;
+  }
+  #mp-mbti-app ul, #mp-mbti-app ol { list-style: none; }
+
+  /* ── 상단 머리글 ───────────────────────────── */
+  #mp-mbti-app .mbti-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--ink);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-2);
+  }
+  #mp-mbti-app .mbti-brand { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  #mp-mbti-app .mbti-topline-no { font-family: "Barlow Condensed", Pretendard, sans-serif; letter-spacing: 0.1em; white-space: nowrap; }
+
+  /* ── 시작 화면 ─────────────────────────────── */
+  #mp-mbti-app .mbti-cover { padding-top: clamp(18px, 6vh, 48px); }
+  #mp-mbti-app .mbti-kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  #mp-mbti-app .mbti-title {
+    font-size: 30px;
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+  }
+  #mp-mbti-app .mbti-lede { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+
+  #mp-mbti-app .mbti-cover-fns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin: 24px 0 6px;
+  }
+  #mp-mbti-app .mbti-cover-fns span {
+    display: block;
+    padding: 11px 0;
+    border-radius: 8px;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: var(--ink-2);
+  }
+  #mp-mbti-app .mbti-cover-fns span:nth-child(1),
+  #mp-mbti-app .mbti-cover-fns span:nth-child(2) { color: var(--f-ni); }
+  #mp-mbti-app .mbti-cover-fns span:nth-child(3),
+  #mp-mbti-app .mbti-cover-fns span:nth-child(4) { color: var(--f-si); }
+  #mp-mbti-app .mbti-cover-fns span:nth-child(5),
+  #mp-mbti-app .mbti-cover-fns span:nth-child(6) { color: var(--f-ti); }
+  #mp-mbti-app .mbti-cover-fns span:nth-child(7),
+  #mp-mbti-app .mbti-cover-fns span:nth-child(8) { color: var(--f-fi); }
+  #mp-mbti-app .mbti-cover-fns-note {
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  #mp-mbti-app .mbti-cover-at {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 14px 0 4px;
+    padding: 11px 13px;
+    border: 1px dashed var(--line-2);
+    border-radius: 10px;
+    background: var(--paper-2);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-cover-at b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--at);
+  }
+
+  #mp-mbti-app .mbti-chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+  #mp-mbti-app .mbti-chip {
+    padding: 6px 11px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
+  }
+
+  #mp-mbti-app .mbti-start-actions { display: grid; gap: 10px; margin: 20px 0 4px; }
+
+  #mp-mbti-app .mbti-guide { display: grid; gap: 9px; margin: 22px 0 0; counter-reset: g; }
+  #mp-mbti-app .mbti-guide li {
+    position: relative;
+    padding-left: 26px;
+    font-size: 14px;
+    color: var(--ink-2);
+    counter-increment: g;
+  }
+  #mp-mbti-app .mbti-guide li::before {
+    content: counter(g, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--clay);
+    letter-spacing: 0.04em;
+  }
+
+  #mp-mbti-app .mbti-details { margin-top: 24px; border-top: 1px solid var(--line); }
+  #mp-mbti-app .mbti-details summary {
+    cursor: pointer;
+    padding: 14px 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.02em;
+  }
+  #mp-mbti-app .mbti-details summary::-webkit-details-marker { display: none; }
+  #mp-mbti-app .mbti-details summary::after {
+    content: "+";
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-details[open] summary::after { content: "–"; }
+  #mp-mbti-app .mbti-details-body { padding-bottom: 8px; }
+  #mp-mbti-app .mbti-axline { display: grid; gap: 2px; padding: 10px 0; border-top: 1px dashed var(--line); }
+  #mp-mbti-app .mbti-axline:first-child { border-top: 0; }
+  #mp-mbti-app .mbti-axline b { font-size: 13px; font-weight: 700; }
+  #mp-mbti-app .mbti-axline b em {
+    font-style: normal;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    margin-right: 5px;
+  }
+  #mp-mbti-app .mbti-axline span { font-size: 13px; color: var(--ink-2); }
+
+  /* ── 버튼 ─────────────────────────────────── */
+  #mp-mbti-app .mbti-btn {
+    display: block;
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  }
+  #mp-mbti-app .mbti-btn:active { transform: translateY(1px); }
+  #mp-mbti-app .mbti-btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+  #mp-mbti-app .mbti-btn-primary[data-copied="1"] { background: var(--clay); }
+  #mp-mbti-app .mbti-btn-ghost { background: transparent; color: var(--ink-2); border-color: var(--line-2); }
+  #mp-mbti-app .mbti-btn-ghost:hover { border-color: var(--ink-3); }
+
+  /* ── 진행 화면 ─────────────────────────────── */
+  #mp-mbti-app .mbti-progress { padding: 18px 0 0; }
+  #mp-mbti-app .mbti-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 9px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-progress-count {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-progress-count b {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+  }
+  #mp-mbti-app .mbti-track { display: grid; grid-template-columns: repeat(56, 1fr); gap: 2px; }
+  #mp-mbti-app .mbti-track span { display: block; height: 5px; border-radius: 1px; background: var(--paper-3); transition: background 0.25s ease; }
+  #mp-mbti-app .mbti-track span.is-done { background: var(--accent); }
+  #mp-mbti-app .mbti-track span.is-now { background: var(--clay); }
+
+  #mp-mbti-app .mbti-quiz-body { flex: 1 0 auto; padding: clamp(24px, 6vh, 46px) 0 0; }
+  #mp-mbti-app #mbti-quiz:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 170px);
+    min-height: calc(100dvh - 170px);
+  }
+  #mp-mbti-app .mbti-q-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+  #mp-mbti-app .mbti-q-caption {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--clay);
+  }
+  #mp-mbti-app .mbti-q-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    padding: 2px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+  #mp-mbti-app .mbti-q-text {
+    font-size: 20px;
+    line-height: 1.52;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 20px;
+    min-height: 3.05em;
+  }
+
+  /* 5점 척도 */
+  #mp-mbti-app .mbti-scale { display: grid; gap: 8px; }
+  #mp-mbti-app .mbti-scale-btn {
+    display: grid;
+    grid-template-columns: 30px 1fr 18px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15.5px;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+  }
+  #mp-mbti-app .mbti-scale-btn:active { transform: scale(0.995); }
+  #mp-mbti-app .mbti-scale-btn.is-picked { border-color: var(--accent); background: var(--accent-soft); }
+
+  #mp-mbti-app .mbti-meter { display: flex; align-items: flex-end; gap: 2px; height: 17px; }
+  #mp-mbti-app .mbti-meter i { display: block; width: 5px; border-radius: 1px; background: var(--line-2); transition: background 0.15s ease; }
+  #mp-mbti-app .mbti-meter i:nth-child(1) { height: 5px; }
+  #mp-mbti-app .mbti-meter i:nth-child(2) { height: 8px; }
+  #mp-mbti-app .mbti-meter i:nth-child(3) { height: 11px; }
+  #mp-mbti-app .mbti-meter i:nth-child(4) { height: 14px; }
+  #mp-mbti-app .mbti-meter i:nth-child(5) { height: 17px; }
+  #mp-mbti-app .mbti-meter i.is-on { background: var(--ink-3); }
+  #mp-mbti-app .mbti-scale-btn.is-picked .mbti-meter i.is-on { background: var(--clay); }
+  @media (hover: hover) {
+    #mp-mbti-app .mbti-scale-btn:hover { border-color: var(--ink-3); }
+  }
+
+  #mp-mbti-app .mbti-check {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--clay);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  #mp-mbti-app .mbti-scale-btn.is-picked .mbti-check { opacity: 1; }
+
+  #mp-mbti-app .mbti-quiz-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  #mp-mbti-app .mbti-btn-quiet {
+    width: auto;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  #mp-mbti-app .mbti-btn-quiet[disabled] { color: var(--line-2); cursor: default; }
+  #mp-mbti-app .mbti-quiz-hint { font-size: 12px; color: var(--ink-3); letter-spacing: 0.01em; text-align: right; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #mp-mbti-app .mbti-quiz-body.mbti-anim { animation: mbti-in 0.3s cubic-bezier(0.22, 0.7, 0.3, 1) both; }
+    #mp-mbti-app .mbti-screen.mbti-anim { animation: mbti-fade 0.35s ease both; }
+  }
+  @keyframes mbti-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes mbti-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* ── 결과 화면 ─────────────────────────────── */
+  #mp-mbti-app .mbti-result-head { padding: clamp(20px, 5vh, 40px) 0 20px; border-bottom: 1px solid var(--ink); }
+  #mp-mbti-app .mbti-code {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 58px;
+    line-height: 0.92;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin: 6px 0 10px;
+    white-space: nowrap;
+  }
+  #mp-mbti-app .mbti-code-at {
+    font-size: 0.9em;
+    color: var(--clay);
+  }
+  #mp-mbti-app .mbti-alias {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  #mp-mbti-app .mbti-tag { font-size: 14px; color: var(--clay); margin-bottom: 10px; }
+  #mp-mbti-app .mbti-at-badge {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 7px;
+    margin-bottom: 14px;
+    padding: 5px 11px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--paper-2);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink-2);
+  }
+  #mp-mbti-app .mbti-at-badge b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--at);
+  }
+  #mp-mbti-app .mbti-fitrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  #mp-mbti-app .mbti-fit {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 999px;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    letter-spacing: 0.01em;
+  }
+  #mp-mbti-app .mbti-fit b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.04em;
+  }
+  #mp-mbti-app .mbti-desc { font-size: 15px; line-height: 1.75; color: var(--ink-2); }
+
+  #mp-mbti-app .mbti-near {
+    display: grid;
+    gap: 7px;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--line-2);
+    border-radius: 12px;
+    background: var(--paper-2);
+  }
+  #mp-mbti-app .mbti-near-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-near-main { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  #mp-mbti-app .mbti-near-code {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  #mp-mbti-app .mbti-near-alias { font-size: 14px; font-weight: 700; color: var(--ink-2); }
+  #mp-mbti-app .mbti-near-pct {
+    margin-left: auto;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 15px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+  #mp-mbti-app .mbti-near-note { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+
+  #mp-mbti-app .mbti-section { padding: 24px 0 4px; }
+  #mp-mbti-app .mbti-h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  #mp-mbti-app .mbti-h3-note {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-3);
+  }
+
+  /* 8기능 막대 */
+  #mp-mbti-app .mbti-fns { display: grid; gap: 13px; }
+  #mp-mbti-app .mbti-fn { display: grid; gap: 5px; }
+  #mp-mbti-app .mbti-fn-top { display: flex; align-items: baseline; gap: 7px; }
+  #mp-mbti-app .mbti-fn-rank {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 11px;
+    color: var(--ink-3);
+    width: 13px;
+    flex: 0 0 auto;
+    letter-spacing: 0.04em;
+  }
+  #mp-mbti-app .mbti-fn-code {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--c);
+    width: 21px;
+    flex: 0 0 auto;
+  }
+  #mp-mbti-app .mbti-fn-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  #mp-mbti-app .mbti-fn-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--clay);
+    border: 1px solid var(--clay);
+    border-radius: 999px;
+    padding: 1px 6px;
+    line-height: 1.5;
+  }
+  #mp-mbti-app .mbti-fn-pct {
+    margin-left: auto;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--ink-2);
+  }
+  #mp-mbti-app .mbti-fn.is-top .mbti-fn-pct { color: var(--ink); }
+  #mp-mbti-app .mbti-fn-bar { height: 7px; border-radius: 4px; background: var(--paper-3); overflow: hidden; }
+  #mp-mbti-app .mbti-fn-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 4px;
+    background: var(--c);
+    opacity: 0.42;
+    transition: width 0.7s cubic-bezier(0.25, 0.8, 0.3, 1);
+  }
+  #mp-mbti-app .mbti-fn.is-top .mbti-fn-bar i { opacity: 1; }
+  #mp-mbti-app .mbti-fn-desc { font-size: 12.5px; line-height: 1.55; color: var(--ink-3); padding-left: 41px; }
+
+  #mp-mbti-app .mbti-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+  #mp-mbti-app .mbti-stack-cell {
+    display: grid;
+    gap: 3px;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--paper-2);
+  }
+  #mp-mbti-app .mbti-stack-cell span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-stack-cell b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--c);
+  }
+  #mp-mbti-app .mbti-stack-cell b em {
+    font-style: normal;
+    font-family: Pretendard, sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink-2);
+    margin-left: 4px;
+  }
+  #mp-mbti-app .mbti-stack-cell small {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 12px;
+    color: var(--ink-3);
+    letter-spacing: 0.04em;
+  }
+
+  /* 지표 비율 */
+  #mp-mbti-app .mbti-axes { display: grid; gap: 16px; }
+  #mp-mbti-app .mbti-axis { display: grid; gap: 7px; }
+  #mp-mbti-app .mbti-axis-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  #mp-mbti-app .mbti-axis-title { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+  #mp-mbti-app .mbti-axis-side {
+    font-size: 13px;
+    color: var(--ink-3);
+    display: flex;
+    gap: 5px;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  #mp-mbti-app .mbti-axis-side b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  #mp-mbti-app .mbti-axis-side.is-dom { color: var(--ink); }
+  #mp-mbti-app .mbti-axis-side.is-dom b { color: var(--c); }
+  #mp-mbti-app .mbti-axis-bar { display: flex; height: 9px; border-radius: 5px; overflow: hidden; background: var(--paper-3); }
+  #mp-mbti-app .mbti-axis-bar i { display: block; height: 100%; background: var(--c); opacity: 0.34; transition: width 0.5s ease; }
+  #mp-mbti-app .mbti-axis-bar i.is-dom { opacity: 1; }
+
+  /* 다섯 번째 지표(-A / -T) 해석 카드 */
+  #mp-mbti-app .mbti-at-card {
+    padding: 16px 16px 15px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--at);
+    border-radius: 12px;
+    background: var(--paper-2);
+  }
+  #mp-mbti-app .mbti-at-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 9px; }
+  #mp-mbti-app .mbti-at-label { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+  #mp-mbti-app .mbti-at-code {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--at);
+  }
+  #mp-mbti-app .mbti-at-pct {
+    margin-left: auto;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  #mp-mbti-app .mbti-at-lead { font-size: 14px; line-height: 1.72; color: var(--ink-2); }
+  #mp-mbti-app .mbti-at-sub {
+    margin-top: 13px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-at-list { display: grid; gap: 6px; margin-top: 8px; }
+  #mp-mbti-app .mbti-at-list li { position: relative; padding-left: 13px; font-size: 13.5px; line-height: 1.62; color: var(--ink-2); }
+  #mp-mbti-app .mbti-at-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--at); }
+  #mp-mbti-app .mbti-at-line {
+    margin-top: 13px;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: var(--paper);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink-2);
+  }
+  #mp-mbti-app .mbti-at-diff { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line-2); }
+  #mp-mbti-app .mbti-at-diff p { padding-left: 10px; border-left: 2px solid var(--line-2); font-size: 12.5px; line-height: 1.62; color: var(--ink-3); }
+  #mp-mbti-app .mbti-at-diff b { display: block; margin-bottom: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--ink-3); }
+  #mp-mbti-app .mbti-at-diff p.is-me { border-left-color: var(--at); color: var(--ink); }
+  #mp-mbti-app .mbti-at-diff p.is-me b { color: var(--at); }
+  #mp-mbti-app .mbti-at-foot { margin-top: 11px; font-size: 11.5px; line-height: 1.6; color: var(--ink-3); }
+
+  /* 16유형 지도 */
+  #mp-mbti-app .mbti-map {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 4px;
+    background: var(--paper-2);
+  }
+  #mp-mbti-app .mbti-map span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 0;
+    border-radius: 6px;
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    background: var(--paper);
+  }
+  #mp-mbti-app .mbti-map span.is-second { background: var(--accent-soft); color: var(--accent); }
+  #mp-mbti-app .mbti-map span.is-me { background: var(--btn-bg); color: var(--btn-fg); font-weight: 700; }
+
+  #mp-mbti-app .mbti-two { display: grid; gap: 10px; padding: 22px 0 4px; }
+  #mp-mbti-app .mbti-card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 16px 14px; background: var(--paper-2); }
+  #mp-mbti-app .mbti-card .mbti-h3 { margin-bottom: 10px; }
+  #mp-mbti-app .mbti-card ul { display: grid; gap: 7px; }
+  #mp-mbti-app .mbti-card li { position: relative; padding-left: 13px; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+  #mp-mbti-app .mbti-card-good li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  #mp-mbti-app .mbti-card-care li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--clay); }
+
+  #mp-mbti-app .mbti-match { display: grid; gap: 8px; }
+  #mp-mbti-app .mbti-match li {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 12px;
+    align-items: baseline;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+  }
+  #mp-mbti-app .mbti-match li:first-child { border-top: 0; }
+  #mp-mbti-app .mbti-match b {
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  #mp-mbti-app .mbti-match span { font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+  #mp-mbti-app .mbti-match span i { font-style: normal; color: var(--ink); font-weight: 600; }
+
+  #mp-mbti-app .mbti-actions { display: grid; gap: 10px; margin: 24px 0 0; }
+
+  #mp-mbti-app .mbti-copybox {
+    margin-top: 14px;
+    padding: 0 14px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--paper-2);
+  }
+  #mp-mbti-app .mbti-copybox summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-2);
+    cursor: pointer;
+    list-style: none;
+  }
+  #mp-mbti-app .mbti-copybox summary::-webkit-details-marker { display: none; }
+  #mp-mbti-app .mbti-copybox summary::after {
+    content: "+";
+    font-family: "Barlow Condensed", Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  #mp-mbti-app .mbti-copybox[open] summary::after { content: "–"; }
+  #mp-mbti-app .mbti-copybox-body { padding-bottom: 14px; }
+  #mp-mbti-app .mbti-copybox-hint { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin-bottom: 10px; }
+  #mp-mbti-app .mbti-copybox-text {
+    display: block;
+    width: 100%;
+    min-height: 200px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    resize: vertical;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  #mp-mbti-app .mbti-note { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--ink-3); }
+
+  /* ── 알림 ─────────────────────────────────── */
+  #mp-mbti-app .mbti-toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    z-index: 20;
+    max-width: 320px;
+    width: calc(100% - 48px);
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(26, 34, 45, 0.94);
+    color: #f7f3ea;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    transform: translate(-50%, 14px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+  }
+  @media (prefers-color-scheme: dark) {
+    #mp-mbti-app .mbti-toast { background: rgba(237, 240, 243, 0.94); color: #10161a; }
+  }
+  #mp-mbti-app .mbti-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── 넓은 화면 ─────────────────────────────── */
+  @media (min-width: 700px) {
+    #mp-mbti-app { max-width: 720px; padding-left: 28px; padding-right: 28px; }
+    #mp-mbti-app .mbti-title { font-size: 36px; }
+    #mp-mbti-app .mbti-code { font-size: 76px; }
+    #mp-mbti-app .mbti-q-text { font-size: 23px; }
+    #mp-mbti-app .mbti-scale { grid-template-columns: 1fr; max-width: 520px; }
+    #mp-mbti-app .mbti-two { grid-template-columns: 1fr 1fr; }
+    #mp-mbti-app .mbti-start-actions { grid-template-columns: 1fr 1fr; }
+    #mp-mbti-app .mbti-start-actions .mbti-btn-primary:first-child { grid-column: 1 / -1; }
+    #mp-mbti-app .mbti-stack { grid-template-columns: repeat(4, 1fr); }
+    #mp-mbti-app .mbti-cover-fns { grid-template-columns: repeat(8, 1fr); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mp-mbti-app *, #mp-mbti-app *::before, #mp-mbti-app *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="mp-mbti-app">
+<!-- MP-APP-BODY-START -->
+  <header class="mbti-topline">
+    <span class="mbti-brand">성향 진단서</span>
+    <span class="mbti-topline-no">8 FUNCTIONS + A/T · 56 Q</span>
+  </header>
+
+  <!-- 시작 화면 -->
+  <section class="mbti-screen" id="mbti-start">
+    <div class="mbti-cover">
+      <p class="mbti-kicker">정밀 진단 · 8가지 심리 기능 + 다섯 번째 지표</p>
+      <h1 class="mbti-title">정통 16성향 테스트</h1>
+      <p class="mbti-lede">여덟 가지 심리 기능과 마음의 안정까지 5단계로 재어,<br>16가지 성향 중 가장 가까운 유형과<br>자기확신·신중 성향을 함께 알려 드립니다.</p>
+    </div>
+
+    <div class="mbti-cover-fns" aria-hidden="true">
+      <span>Ni</span><span>Ne</span><span>Si</span><span>Se</span>
+      <span>Ti</span><span>Te</span><span>Fi</span><span>Fe</span>
+    </div>
+    <p class="mbti-cover-fns-note">직관 · 감각 · 사고 · 감정, 각각 안쪽과 바깥쪽 두 방향</p>
+
+    <div class="mbti-cover-at">
+      <span>＋ 다섯 번째 지표 · 마음의 안정</span>
+      <span><b>A</b> 자기확신 · <b>T</b> 신중</span>
+    </div>
+
+    <div class="mbti-chip-row">
+      <span class="mbti-chip">56문항</span>
+      <span class="mbti-chip">5단계 척도</span>
+      <span class="mbti-chip">약 4분</span>
+      <span class="mbti-chip">8기능 + A/T 점수표</span>
+    </div>
+
+    <div class="mbti-start-actions">
+      <button class="mbti-btn mbti-btn-primary" id="mbti-start-btn" type="button">테스트 시작하기</button>
+      <button class="mbti-btn mbti-btn-ghost" id="mbti-resume-btn" type="button" hidden>이어서 하기</button>
+      <button class="mbti-btn mbti-btn-ghost" id="mbti-last-btn" type="button" hidden>지난 결과 보기</button>
+    </div>
+
+    <ol class="mbti-guide">
+      <li>문장을 읽고 평소의 나와 얼마나 가까운지 다섯 단계 중에서 고르세요. 깊게 고민하지 않아도 됩니다.</li>
+      <li>일, 관계, 혼자 있을 때의 습관을 떠올리면 더 정확합니다. 다섯 번째 지표 문항은 마음이 흔들리는 정도를 봅니다.</li>
+      <li>진행 상황과 결과는 이 브라우저에 저장되어 다시 열어 볼 수 있습니다.</li>
+    </ol>
+
+    <details class="mbti-details">
+      <summary>여덟 가지 심리 기능이 뭔가요?</summary>
+      <div class="mbti-details-body">
+        <div class="mbti-axline"><b><em>Ni</em>내향 직관 · 통찰</b><span>흩어진 정보를 하나의 결론으로 모으고, 앞으로 벌어질 일을 미리 그립니다.</span></div>
+        <div class="mbti-axline"><b><em>Ne</em>외향 직관 · 발상</b><span>하나에서 여러 가능성을 펼치고, 서로 다른 것을 이어 새로운 길을 찾습니다.</span></div>
+        <div class="mbti-axline"><b><em>Si</em>내향 감각 · 경험</b><span>지난 경험과 익숙한 절차를 기준으로 삼고, 세부를 오래 기억합니다.</span></div>
+        <div class="mbti-axline"><b><em>Se</em>외향 감각 · 현장</b><span>지금 눈앞의 변화를 감각으로 즉각 읽고 몸으로 반응합니다.</span></div>
+        <div class="mbti-axline"><b><em>Ti</em>내향 사고 · 원리</b><span>말과 논리의 앞뒤를 스스로 검증하고, 구조를 이해해야 만족합니다.</span></div>
+        <div class="mbti-axline"><b><em>Te</em>외향 사고 · 실행</b><span>목표와 순서, 효율로 일을 정리해 실제 결과까지 밀고 갑니다.</span></div>
+        <div class="mbti-axline"><b><em>Fi</em>내향 감정 · 진심</b><span>내 마음과 가치에 충실하고, 나답지 않은 방식은 견디기 어렵습니다.</span></div>
+        <div class="mbti-axline"><b><em>Fe</em>외향 감정 · 조율</b><span>사람 사이의 분위기와 온도를 읽고, 모두가 편한 쪽으로 맞춥니다.</span></div>
+      </div>
+    </details>
+
+    <details class="mbti-details">
+      <summary>다섯 번째 지표(-A / -T)는 뭔가요?</summary>
+      <div class="mbti-details-body">
+        <div class="mbti-axline"><b><em>A</em>자기확신형</b><span>결정한 뒤에 미련이 적고, 감정이 쉽게 흔들리지 않습니다. 자기 판단을 먼저 믿습니다.</span></div>
+        <div class="mbti-axline"><b><em>T</em>신중형</b><span>결정한 뒤에도 다시 확인하고, 남의 평가에 민감합니다. 만족할 때까지 다듬으려 합니다.</span></div>
+        <div class="mbti-axline"><span>네 글자 유형이 ‘어떤 방식으로 세상을 보는지’라면, 다섯 번째 글자는 ‘그 방식이 얼마나 단단한지’를 나타냅니다.</span></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 진행 화면 -->
+  <section class="mbti-screen" id="mbti-quiz" hidden>
+    <div class="mbti-progress">
+      <div class="mbti-progress-top">
+        <span>진행률</span>
+        <span class="mbti-progress-count"><b id="mbti-qnum">01</b> / 56</span>
+      </div>
+      <div class="mbti-track" id="mbti-track" aria-hidden="true"></div>
+    </div>
+
+    <div class="mbti-quiz-body" id="mbti-quiz-body">
+      <div class="mbti-q-head">
+        <p class="mbti-q-caption">Q<span id="mbti-qindex">1</span></p>
+        <span class="mbti-q-tag" id="mbti-q-tag">일상</span>
+      </div>
+      <h2 class="mbti-q-text" id="mbti-q-text"></h2>
+      <div class="mbti-scale" id="mbti-scale" role="group" aria-labelledby="mbti-q-text"></div>
+    </div>
+
+    <div class="mbti-quiz-foot">
+      <button class="mbti-btn mbti-btn-quiet" id="mbti-prev" type="button">← 이전 질문</button>
+      <span class="mbti-quiz-hint" id="mbti-quiz-hint">평소의 나와 가까운 쪽으로</span>
+    </div>
+  </section>
+
+  <!-- 결과 화면 -->
+  <section class="mbti-screen" id="mbti-result" hidden>
+    <div class="mbti-result-head">
+      <p class="mbti-kicker">당신의 성향 유형</p>
+      <p class="mbti-code" id="mbti-code">INTJ-T</p>
+      <h2 class="mbti-alias" id="mbti-alias"></h2>
+      <p class="mbti-tag" id="mbti-tag"></p>
+      <div class="mbti-at-badge" id="mbti-at-badge"></div>
+      <div class="mbti-fitrow" id="mbti-fitrow"></div>
+      <p class="mbti-desc" id="mbti-desc"></p>
+    </div>
+
+    <div class="mbti-near" id="mbti-near">
+      <p class="mbti-near-label">가장 가까운 2순위 성향</p>
+      <div class="mbti-near-main">
+        <span class="mbti-near-code" id="mbti-near-code"></span>
+        <span class="mbti-near-alias" id="mbti-near-alias"></span>
+        <span class="mbti-near-pct" id="mbti-near-pct"></span>
+      </div>
+      <p class="mbti-near-note" id="mbti-near-note"></p>
+    </div>
+
+    <div class="mbti-section">
+      <h3 class="mbti-h3">8가지 심리 기능 점수<span class="mbti-h3-note">높은 순서입니다. 위의 두 가지가 주력 기능입니다.</span></h3>
+      <div class="mbti-fns" id="mbti-fns"></div>
+      <div class="mbti-stack" id="mbti-stack"></div>
+    </div>
+
+    <div class="mbti-section">
+      <h3 class="mbti-h3">다섯 가지 지표 비율<span class="mbti-h3-note">8기능 점수를 네 축으로 다시 묶고, 다섯 번째 축은 마음의 안정을 따로 잰 값입니다.</span></h3>
+      <div class="mbti-axes" id="mbti-axes"></div>
+    </div>
+
+    <div class="mbti-section">
+      <h3 class="mbti-h3">다섯 번째 지표 읽기<span class="mbti-h3-note">-A와 -T가 각각 어떤 차이를 만드는지 정리했습니다.</span></h3>
+      <div class="mbti-at-card" id="mbti-at-card">
+        <div class="mbti-at-head">
+          <span class="mbti-at-label" id="mbti-at-label"></span>
+          <span class="mbti-at-code" id="mbti-at-code"></span>
+          <span class="mbti-at-pct" id="mbti-at-pct"></span>
+        </div>
+        <p class="mbti-at-lead" id="mbti-at-lead"></p>
+        <p class="mbti-at-sub">이런 모습이 나타납니다</p>
+        <ul class="mbti-at-list" id="mbti-at-list"></ul>
+        <p class="mbti-at-line" id="mbti-at-line"></p>
+        <div class="mbti-at-diff" id="mbti-at-diff"></div>
+        <p class="mbti-at-foot" id="mbti-at-foot"></p>
+      </div>
+    </div>
+
+    <div class="mbti-section">
+      <h3 class="mbti-h3">16가지 성향 지도</h3>
+      <div class="mbti-map" id="mbti-map"></div>
+    </div>
+
+    <div class="mbti-two">
+      <div class="mbti-card mbti-card-good">
+        <h3 class="mbti-h3">강점</h3>
+        <ul id="mbti-good"></ul>
+      </div>
+      <div class="mbti-card mbti-card-care">
+        <h3 class="mbti-h3">주의할 점</h3>
+        <ul id="mbti-care"></ul>
+      </div>
+    </div>
+
+    <div class="mbti-section">
+      <h3 class="mbti-h3">잘 어울리는 유형</h3>
+      <ul class="mbti-match" id="mbti-match"></ul>
+    </div>
+
+    <div class="mbti-actions">
+      <button class="mbti-btn mbti-btn-primary" id="mbti-copy" type="button">결과 요약 복사하기</button>
+      <button class="mbti-btn mbti-btn-ghost" id="mbti-restart" type="button">다시 테스트하기</button>
+    </div>
+
+    <details class="mbti-copybox" id="mbti-copybox">
+      <summary>결과 요약 전체 보기</summary>
+      <div class="mbti-copybox-body">
+        <p class="mbti-copybox-hint" id="mbti-copybox-hint">아래 글을 길게 눌러 전체를 선택하면 복사할 수 있습니다.</p>
+        <textarea class="mbti-copybox-text" id="mbti-copy-text" rows="12" readonly spellcheck="false"></textarea>
+      </div>
+    </details>
+
+    <p class="mbti-note">적합도는 그 유형의 네 기능 자리(주기능·부기능·3차기능·열등기능)에 내 점수가 얼마나 맞는지를 0~100으로 옮긴 값입니다. 다섯 번째 지표는 자기확신형(-A) 4문항과 신중형(-T) 4문항을 따로 더한 뒤 두 점수의 비율로 계산합니다. 이 테스트는 공인된 심리검사가 아니라 자기 이해를 돕기 위한 콘텐츠이니 결과는 참고로만 봐 주세요. 문항과 결과 문구는 이 페이지를 위해 직접 작성했습니다.</p>
+  </section>
+
+  <div class="mbti-toast" id="mbti-toast" role="status" aria-live="polite"></div>
+<!-- MP-APP-BODY-END -->
+</div>
+<script>
+(function () {
+  "use strict";
+
+  var root = document.getElementById("mp-mbti-app");
+  if (!root || root.getAttribute("data-mbti-init") === "1") { return; }
+  root.setAttribute("data-mbti-init", "1");
+
+  var KEY = "mp_mbti_v3_";
+  var TOTAL = 56;
+
+  /* ── 8가지 심리 기능 ───────────────────────── */
+  var FNS = ["Ni", "Ne", "Si", "Se", "Ti", "Te", "Fi", "Fe"];
+
+  var FN_INFO = {
+    Ni: { name: "통찰", color: "var(--f-ni)", desc: "흩어진 정보를 하나의 결론으로 모읍니다." },
+    Ne: { name: "발상", color: "var(--f-ne)", desc: "하나에서 여러 가능성을 펼쳐 봅니다." },
+    Si: { name: "경험", color: "var(--f-si)", desc: "지난 경험과 익숙한 방식을 기준으로 삼습니다." },
+    Se: { name: "현장", color: "var(--f-se)", desc: "눈앞의 순간을 감각으로 즉각 읽습니다." },
+    Ti: { name: "원리", color: "var(--f-ti)", desc: "말과 논리의 앞뒤를 스스로 검증합니다." },
+    Te: { name: "실행", color: "var(--f-te)", desc: "목표와 순서, 효율로 일을 굴립니다." },
+    Fi: { name: "진심", color: "var(--f-fi)", desc: "내 마음과 가치에 충실하게 움직입니다." },
+    Fe: { name: "조율", color: "var(--f-fe)", desc: "사람 사이의 분위기와 온도를 맞춥니다." }
+  };
+
+  /* 16유형의 정통 기능 배열: 주기능 · 부기능 · 3차기능 · 열등기능 */
+  var STACKS = {
+    INTJ: ["Ni", "Te", "Fi", "Se"],
+    INTP: ["Ti", "Ne", "Si", "Fe"],
+    ENTJ: ["Te", "Ni", "Se", "Fi"],
+    ENTP: ["Ne", "Ti", "Fe", "Si"],
+    INFJ: ["Ni", "Fe", "Ti", "Se"],
+    INFP: ["Fi", "Ne", "Si", "Te"],
+    ENFJ: ["Fe", "Ni", "Se", "Ti"],
+    ENFP: ["Ne", "Fi", "Te", "Si"],
+    ISTJ: ["Si", "Te", "Fi", "Ne"],
+    ISFJ: ["Si", "Fe", "Ti", "Ne"],
+    ESTJ: ["Te", "Si", "Ne", "Fi"],
+    ESFJ: ["Fe", "Si", "Ne", "Ti"],
+    ISTP: ["Ti", "Se", "Ni", "Fe"],
+    ISFP: ["Fi", "Se", "Ni", "Te"],
+    ESTP: ["Se", "Ti", "Fe", "Ni"],
+    ESFP: ["Se", "Fi", "Te", "Ni"]
+  };
+
+  var STACK_LABEL = ["주기능", "부기능", "3차기능", "열등기능"];
+  var STACK_WEIGHT = [1.0, 0.75, 0.4, -0.15];
+
+  var AXES = [
+    { key: "EI", l: "E", r: "I", lName: "외향", rName: "내향", title: "에너지의 방향", color: "var(--ei)" },
+    { key: "SN", l: "S", r: "N", lName: "감각", rName: "직관", title: "정보를 받아들이는 방식", color: "var(--sn)" },
+    { key: "TF", l: "T", r: "F", lName: "사고", rName: "감정", title: "결정을 내리는 기준", color: "var(--tf)" },
+    { key: "JP", l: "J", r: "P", lName: "계획", rName: "유연", title: "생활을 꾸리는 방식", color: "var(--jp)" },
+    { key: "AT", l: "A", r: "T", lName: "자기확신", rName: "신중", title: "마음의 안정과 확신", color: "var(--at)" }
+  ];
+
+  /* 56문항: 8기능 × 6문항 + A/T 8문항으로 모두 56문입니다. 7문항씩 8묶음에 여섯 기능과
+     A/T 문항 하나를 넣어, 같은 기능이나 같은 지표가 연달아 나오지 않게 섞었습니다. */
+  var QS = [
+    { f: "Fe", c: "관계", q: "자리에 들어서면 누가 기분이 상했는지 금방 눈에 들어온다." },
+    { f: "Se", c: "일상", q: "공간에 들어서면 빛, 소리, 분위기가 먼저 느껴진다." },
+    { f: "Si", c: "일상", q: "처음 하는 방식보다 해 본 방식대로 하는 편이 편하다." },
+    { f: "A", c: "판단", q: "결정을 내리고 나면 뒤돌아 오래 고민하지 않는다." },
+    { f: "Ti", c: "판단", q: "설명을 들으면 ‘정확히 무슨 뜻이지’부터 따져 본다." },
+    { f: "Fi", c: "관계", q: "남들이 좋다고 해도 내 마음에 들지 않으면 좋아하지 않는다." },
+    { f: "Te", c: "업무", q: "일이 많으면 중요도 순으로 줄을 세워 처리한다." },
+    { f: "Ti", c: "업무", q: "말이 앞뒤가 맞지 않으면 그냥 넘어가기 어렵다." },
+    { f: "Fe", c: "관계", q: "의견이 갈릴 때 내 주장보다 분위기가 상하지 않는 쪽을 고른다." },
+    { f: "Se", c: "일상", q: "계획을 세우기보다 일단 부딪혀 보는 쪽이 편하다." },
+    { f: "Te", c: "업무", q: "회의가 흐지부지되면 ‘그래서 뭘 하기로 했지’를 짚는다." },
+    { f: "T", c: "마음", q: "이미 보낸 메시지나 내린 결정을 다시 떠올리며 ‘다르게 할걸’ 하고 후회한다." },
+    { f: "Fi", c: "판단", q: "내가 중요하게 여기는 가치가 걸리면 쉽게 양보하지 않는다." },
+    { f: "Ni", c: "판단", q: "여러 이야기를 듣다 보면 결국 어떻게 될지 한 줄로 정리된다." },
+    { f: "Fe", c: "관계", q: "모두가 어색하지 않도록 먼저 말을 걸고 자리를 잇는다." },
+    { f: "Ti", c: "판단", q: "결정을 내리기 전에 혼자 머릿속으로 여러 번 검산한다." },
+    { f: "A", c: "일", q: "일이 잘못돼도 금방 털어내고 다음 일에 집중한다." },
+    { f: "Te", c: "업무", q: "사람에게 일을 맡길 때 마감과 기준을 분명히 정한다." },
+    { f: "Fi", c: "관계", q: "겉으로 괜찮다고 해도 속으로는 마음이 오래 남는다." },
+    { f: "Ni", c: "업무", q: "눈앞의 일보다 몇 달 뒤에 벌어질 일을 먼저 그려 본다." },
+    { f: "Ne", c: "업무", q: "아이디어 하나에서 여러 갈래의 가능성이 동시에 떠오른다." },
+    { f: "Si", c: "판단", q: "예전에 겪은 일과 비교해 ‘지난번엔 이랬지’ 하고 떠올린다." },
+    { f: "Fi", c: "관계", q: "기분이 상했을 때는 이유를 스스로 정리하기 전엔 말하지 않는다." },
+    { f: "Ne", c: "관계", q: "대화하다 보면 원래 하던 이야기에서 다른 주제로 자주 뻗어 나간다." },
+    { f: "Fe", c: "관계", q: "칭찬이나 고마운 마음을 말로 자주 표현하는 편이다." },
+    { f: "Ni", c: "관계", q: "사람을 볼 때 겉모습보다 그 안의 의도와 흐름이 읽힌다." },
+    { f: "T", c: "일", q: "일을 마무리하기 전에 몇 번이고 다시 확인해야 마음이 놓인다." },
+    { f: "Te", c: "업무", q: "반복되는 일은 더 빠른 방법으로 바꿔서 처리한다." },
+    { f: "Fi", c: "판단", q: "나답지 않은 방식으로 행동하면 하루 종일 찜찜하다." },
+    { f: "Se", c: "일상", q: "정해진 자리에 오래 앉아 있으면 답답해진다." },
+    { f: "Si", c: "일상", q: "물건은 늘 같은 자리에 두어야 마음이 놓인다." },
+    { f: "Ni", c: "판단", q: "한번 마음속에 그린 그림은 시간이 지나도 잘 바뀌지 않는다." },
+    { f: "Ne", c: "일상", q: "물건 하나를 봐도 다른 용도로 쓸 방법이 여러 개 떠오른다." },
+    { f: "A", c: "마음", q: "내 판단에 확신이 있어서 남의 평가에 크게 흔들리지 않는다." },
+    { f: "Fe", c: "관계", q: "내 이야기보다 상대가 어떤지 묻는 쪽이 편하다." },
+    { f: "Ti", c: "업무", q: "일이 돌아가는 구조를 이해해야 그 일을 제대로 할 수 있다." },
+    { f: "T", c: "관계", q: "내가 한 일을 다른 사람이 어떻게 볼지 오래 신경 쓴다." },
+    { f: "Ni", c: "판단", q: "지금의 작은 선택이 나중에 어떤 결과로 이어질지 저절로 그려진다." },
+    { f: "Ne", c: "일상", q: "새로운 장소에 가면 ‘여기서 뭘 더 할 수 있을까’부터 생각한다." },
+    { f: "Fe", c: "관계", q: "주변 사람들이 불편해하면 나도 불편해서 먼저 나서서 조율한다." },
+    { f: "Si", c: "업무", q: "갑자기 절차가 바뀌면 적응하는 데 시간이 걸린다." },
+    { f: "Se", c: "일상", q: "위급한 순간에는 머리보다 손이 먼저 나간다." },
+    { f: "Ne", c: "일상", q: "시작한 일이 여러 개라 마무리하지 못한 것이 종종 있다." },
+    { f: "Si", c: "관계", q: "세세한 약속이나 지난 대화 내용을 오래 기억하는 편이다." },
+    { f: "Ti", c: "판단", q: "남들이 당연하게 넘기는 부분에서 논리가 어긋난 곳을 찾는다." },
+    { f: "A", c: "마음", q: "긴장되는 자리에서도 마음이 쉽게 가라앉고 침착함을 유지한다." },
+    { f: "Se", c: "일상", q: "맛과 질감, 소리 같은 감각에 기분이 크게 좌우된다." },
+    { f: "Ni", c: "판단", q: "복잡한 이야기를 듣고 나면 핵심 한 줄로 남는다." },
+    { f: "Te", c: "업무", q: "결과가 숫자나 진행 상태로 보여야 제대로 됐는지 안다." },
+    { f: "Si", c: "일상", q: "내 몸의 리듬(식사·수면)이 흐트러지면 금방 티가 난다." },
+    { f: "Se", c: "판단", q: "눈앞에서 벌어지는 변화에 몸이 먼저 반응한다." },
+    { f: "Ti", c: "판단", q: "어떤 주장이 마음에 들어도 근거가 약하면 받아들이기 어렵다." },
+    { f: "Te", c: "업무", q: "목표가 정해지면 순서와 역할을 바로 정리한다." },
+    { f: "T", c: "마음", q: "잘된 일보다 아쉬웠던 부분이 오래 남아 마음을 괴롭힌다." },
+    { f: "Fi", c: "일상", q: "좋아하는 일에는 남이 뭐라 해도 조용히 계속한다." },
+    { f: "Ne", c: "업무", q: "남들이 ‘안 될 것 같다’고 할 때 다른 방법을 먼저 찾아본다." }
+  ];
+
+  var SCALE = ["전혀 아니다", "아닌 편이다", "보통이다", "그런 편이다", "매우 그렇다"];
+
+  var TYPES = {
+    INTJ: {
+      alias: "청사진 설계자", tag: "멀리 보고, 조용히 완성한다",
+      desc: "머릿속에 이미 완성된 그림을 그려 두고, 그 그림에 맞춰 세상을 하나씩 정리해 나가는 사람입니다. 겉은 차분해도 안에서는 늘 다음 수를 계산하고 있고, 한번 방향을 정하면 쉽게 흔들리지 않습니다.",
+      good: ["복잡한 문제를 구조로 바꿔 보는 힘", "장기 목표를 끝까지 밀고 나가는 집념", "주변의 소음에 흔들리지 않는 판단"],
+      care: ["설명을 생략해 주변을 답답하게 만듭니다", "완벽한 준비를 기다리다 시작이 늦습니다", "감정적인 요구를 비효율로 넘기기 쉽습니다"],
+      match: [["ENFP", "예상 밖의 즉흥성으로 제 판을 넓혀 줍니다"], ["ENTP", "따져 보는 대화로 생각을 날카롭게 만듭니다"]]
+    },
+    INTP: {
+      alias: "원리 탐구자", tag: "왜 그런지 끝까지 파고든다",
+      desc: "세상 모든 것에 ‘왜’를 붙이는 사람입니다. 답을 외우기보다 규칙을 이해해야 마음이 놓이고, 혼자 생각에 잠길 때 가장 편안합니다. 머릿속에서는 늘 여러 가설이 동시에 돌아갑니다.",
+      good: ["개념을 꿰뚫는 분석력", "남들이 놓친 모순을 잡아내는 눈", "틀에 갇히지 않는 사고"],
+      care: ["결론을 미루다 실행이 늦어집니다", "해야 할 일에 흥미를 잃기 쉽습니다", "무심한 말투로 오해를 삽니다"],
+      match: [["ENTJ", "생각을 현실의 일로 옮겨 줍니다"], ["ENFJ", "사람 사이의 온기를 채워 줍니다"]]
+    },
+    ENTJ: {
+      alias: "판을 짜는 지휘자", tag: "목표가 정해지면 길을 만든다",
+      desc: "무엇을 해야 하는지 빨리 파악하고, 사람과 자원을 제자리에 놓는 데 능한 사람입니다. 결정이 빠르고 뒤로 미루지 않으며, 이끄는 자리에 서면 판을 다시 짭니다.",
+      good: ["결단과 실행이 빠릅니다", "큰 그림과 사람을 함께 꿰는 힘", "위기에서 중심을 잡는 배짱"],
+      care: ["속도를 강요해 주변을 지치게 합니다", "감정의 신호를 놓치기 쉽습니다", "세부를 끝까지 맡기지 못합니다"],
+      match: [["INTP", "제가 놓치는 원리를 짚어 줍니다"], ["INFP", "결과보다 사람을 보게 합니다"]]
+    },
+    ENTP: {
+      alias: "아이디어 발굴가", tag: "따져 보다 새 길을 찾는다",
+      desc: "정해진 답보다 다른 가능성을 먼저 떠올리는 사람입니다. 논쟁도 즐기고, 대화 속에서 생각이 자랍니다. 아이디어를 던지고 반응을 보며 더 멀리 갑니다.",
+      good: ["순발력과 재치", "기존 규칙을 뒤집는 발상", "새로운 사람과 판을 여는 사교력"],
+      care: ["벌여 놓은 일을 끝맺지 못합니다", "지루해지면 태도가 급히 식습니다", "말로 상대를 몰아붙이기도 합니다"],
+      match: [["INTJ", "흩어진 아이디어를 구조로 묶어 줍니다"], ["INFJ", "말의 의미를 깊게 읽어 줍니다"]]
+    },
+    INFJ: {
+      alias: "사람을 읽는 조언자", tag: "조용히, 그러나 깊게",
+      desc: "앞에 앉은 사람의 마음을 몇 마디에 알아채는 사람입니다. 사람 사이의 흐름을 오래 관찰하고, 필요할 때 조용히 손을 내밉니다. 겉은 온화해도 속에는 단단한 신념이 있습니다.",
+      good: ["타인의 감정을 읽는 공감력", "뜻을 오래 지키는 신념", "사람을 자라게 하는 조언"],
+      care: ["혼자 다 짊어지다 소진됩니다", "이상과 현실의 차이에 쉽게 상처받습니다", "거절을 잘하지 못합니다"],
+      match: [["ENTP", "생각의 폭을 열어 줍니다"], ["ENFP", "제 마음을 가볍게 해 줍니다"]]
+    },
+    INFP: {
+      alias: "마음의 기록자", tag: "조용한 안쪽의 큰 세계",
+      desc: "자기만의 기준과 세계를 가진 사람입니다. 겉으로 드러내기보다 마음속에 오래 담아 두고, 진심이 닿는 일에는 누구보다 깊이 몰입합니다.",
+      good: ["깊은 공감과 섬세한 관찰", "가치에 충실한 태도", "감정을 글로 풀어내는 힘"],
+      care: ["현실적인 마무리가 약합니다", "실망을 오래 곱씹습니다", "부탁을 거절하지 못해 지칩니다"],
+      match: [["ENTJ", "결심을 현실로 밀어 줍니다"], ["ENFJ", "제 이야기를 들어 줍니다"]]
+    },
+    ENFJ: {
+      alias: "사람을 키우는 이끔이", tag: "함께 잘되기를 바란다",
+      desc: "사람들 사이의 온도를 먼저 살피고, 모두가 자기 자리에서 빛나도록 돕는 사람입니다. 말로 분위기를 만들고 관계를 오래 가꿉니다.",
+      good: ["사람을 움직이는 따뜻한 리더십", "분위기를 살리는 표현력", "관계를 끝까지 챙기는 책임감"],
+      care: ["타인의 기대에 지나치게 맞춥니다", "싫은 소리를 미룹니다", "제 감정은 뒤로 밀어 둡니다"],
+      match: [["INFP", "진심을 알아봐 줍니다"], ["ISFP", "속도를 늦추게 해 줍니다"]]
+    },
+    ENFP: {
+      alias: "가능성의 불씨", tag: "재미와 의미를 함께 좇는다",
+      desc: "새로운 것에서 가능성을 먼저 보는 사람입니다. 사람에게도 일에도 금세 마음이 열리고, 그 열기로 주변을 밝힙니다.",
+      good: ["사람을 끌어당기는 친화력", "아이디어를 현실로 옮기는 추진력", "분위기를 바꾸는 유머"],
+      care: ["벌인 일이 많아 마무리가 흐트러집니다", "기분의 기복이 큽니다", "싫증이 빨리 옵니다"],
+      match: [["INTJ", "방향을 단단히 잡아 줍니다"], ["INFJ", "깊은 대화로 중심을 잡아 줍니다"]]
+    },
+    ISTJ: {
+      alias: "기준을 지키는 관리자", tag: "한번 정한 것은 끝까지",
+      desc: "약속과 기준을 소중히 여기는 사람입니다. 화려한 말보다 실제로 해 두는 일로 신뢰를 쌓고, 맡은 자리에서 조용히 오래 일합니다.",
+      good: ["정확하고 꼼꼼한 실행", "책임을 끝까지 지는 신뢰", "흔들리지 않는 안정감"],
+      care: ["변화를 받아들이는 데 시간이 걸립니다", "원칙을 앞세워 융통성이 없어 보입니다", "속마음을 잘 드러내지 않습니다"],
+      match: [["ESFP", "일상에 활기를 더해 줍니다"], ["ESTP", "멈춘 자리에서 움직이게 합니다"]]
+    },
+    ISFJ: {
+      alias: "조용한 돌봄꾼", tag: "말없이 챙긴다",
+      desc: "상대가 말하지 않아도 필요한 것을 알아채는 사람입니다. 앞에 나서기보다 뒤에서 판을 받쳐 주며, 소중한 사람의 일상을 조용히 지킵니다.",
+      good: ["세심한 배려와 기억력", "맡은 일을 조용히 완수하는 성실함", "사람을 편안하게 하는 안정감"],
+      care: ["부탁을 거절하지 못해 지칩니다", "서운함을 쌓아 두다 터집니다", "변화가 두려워 제자리에 머뭅니다"],
+      match: [["ESTP", "새로운 판을 열어 줍니다"], ["ESFP", "웃을 일을 만들어 줍니다"]]
+    },
+    ESTJ: {
+      alias: "현장의 진행자", tag: "지금, 해야 할 일을 한다",
+      desc: "해야 할 일을 정하고 사람을 움직여 끝내는 사람입니다. 말보다 결과로 보여 주고, 흐트러진 판을 다시 정리하는 데 능합니다.",
+      good: ["일을 끝내는 추진력", "조직을 정돈하는 관리 능력", "분명한 기준과 책임감"],
+      care: ["융통성이 없다는 말을 듣습니다", "감정보다 일을 앞세웁니다", "세세한 간섭으로 보일 수 있습니다"],
+      match: [["ISFP", "일에 온기를 더해 줍니다"], ["ISTP", "말없이 문제를 풀어 줍니다"]]
+    },
+    ESFJ: {
+      alias: "분위기를 잇는 살림꾼", tag: "사람 사이를 잇는 손",
+      desc: "누가 어디서 무엇을 필요로 하는지 빠르게 살피는 사람입니다. 모임의 빈자리를 채우고, 관계가 끊기지 않게 이어 줍니다.",
+      good: ["사람을 챙기는 실행력", "관계를 오래 가꾸는 성실함", "분위기를 부드럽게 만드는 힘"],
+      care: ["남의 평가에 마음이 흔들립니다", "제 몫을 뒤로 미룹니다", "갈등을 피하려다 속앓이를 합니다"],
+      match: [["ISTP", "복잡한 일을 단순하게 풀어 줍니다"], ["ISFP", "제 취향을 존중해 줍니다"]]
+    },
+    ISTP: {
+      alias: "손으로 푸는 해결사", tag: "말보다 손이 먼저",
+      desc: "고장 난 것, 막힌 것을 직접 만져 보며 푸는 사람입니다. 말수가 적지만 필요한 순간에 정확하게 움직이고, 혼자 몰입할 때 가장 능률이 오릅니다.",
+      good: ["상황을 빠르게 파악하는 감각", "손으로 해결하는 실전 능력", "감정에 휘둘리지 않는 침착함"],
+      care: ["속마음을 잘 말하지 않습니다", "관심 없는 일에는 손이 느립니다", "즉흥적인 결정이 잦습니다"],
+      match: [["ESFJ", "사람 사이를 챙겨 줍니다"], ["ESTJ", "할 일을 분명히 해 줍니다"]]
+    },
+    ISFP: {
+      alias: "감각의 수집가", tag: "지금 이 순간을 담는다",
+      desc: "색, 소리, 공기 같은 것을 섬세하게 받아들이는 사람입니다. 자기만의 취향이 분명하고, 좋아하는 것 앞에서는 누구보다 진심입니다.",
+      good: ["섬세한 미적 감각", "사람을 편하게 하는 온화함", "자기 방식대로 꾸준한 성실"],
+      care: ["갈등을 피해 속으로 삭입니다", "계획을 세우는 데 약합니다", "결정을 미루다 기회를 놓칩니다"],
+      match: [["ESTJ", "미룬 일을 밀어 줍니다"], ["ESFJ", "제 감각을 알아봐 줍니다"]]
+    },
+    ESTP: {
+      alias: "현장의 돌파자", tag: "일단 부딪혀 본다",
+      desc: "생각보다 몸이 먼저 나가는 사람입니다. 눈앞의 기회를 놓치지 않고, 위기에서도 오히려 재미를 찾습니다.",
+      good: ["순간 판단력과 행동력", "사람을 끌어들이는 에너지", "실전에서 강한 적응력"],
+      care: ["앞뒤를 살피지 않고 달립니다", "인내가 필요한 일에 약합니다", "말이 앞서 상처를 줍니다"],
+      match: [["ISFJ", "뒤에서 단단히 받쳐 줍니다"], ["ISTJ", "마무리를 확실히 해 줍니다"]]
+    },
+    ESFP: {
+      alias: "순간을 밝히는 사람", tag: "지금 여기를 즐겁게",
+      desc: "분위기를 밝히고 사람들을 웃게 하는 사람입니다. 계획보다 지금의 감각을 믿고, 함께 있는 사람에게 온기를 나눕니다.",
+      good: ["사람을 끌어당기는 밝음", "지금을 즐기는 감각", "정을 나누는 따뜻함"],
+      care: ["계획 없이 흘러가기 쉽습니다", "힘든 이야기를 피합니다", "충동적인 결정이 잦습니다"],
+      match: [["ISTJ", "생활의 틀을 잡아 줍니다"], ["ISFJ", "제 하루를 챙겨 줍니다"]]
+    }
+  };
+
+  /* ── 다섯 번째 지표: 자기확신(-A) / 신중(-T) ── */
+  var AT_INFO = {
+    A: {
+      label: "자기확신형",
+      code: "-A",
+      lead: "방향이 정해지면 뒤를 돌아보지 않고 앞으로 갑니다. 일이 잘못돼도 비교적 빨리 털어내고, 남의 평가보다 자기 판단을 먼저 믿습니다.",
+      points: [
+        "결정한 뒤에는 다른 선택지를 다시 따지지 않습니다.",
+        "지적을 받아도 감정보다 할 일을 먼저 봅니다.",
+        "긴장되는 자리에서도 표정과 목소리가 잘 흔들리지 않습니다.",
+        "실수는 ‘다음에 다르게 하면 된다’로 정리합니다."
+      ],
+      line: "같은 성향이라도 -A는 방향이 정해지면 흔들리지 않고 끝까지 밀고 나갑니다. 추진이 빠른 대신, 지나친 신호를 나중에야 알아채기 쉽습니다.",
+      tip: "결정하기 전에 반대 의견을 한 사람에게 일부러 들어 보면, 빠른 추진에 확인을 하나 더할 수 있습니다."
+    },
+    T: {
+      label: "신중형",
+      code: "-T",
+      lead: "잘된 결과보다 아쉬웠던 부분을 먼저 떠올립니다. 결정한 뒤에도 ‘더 나은 선택이 있었을까’를 오래 곱씹고, 남의 평가에도 민감하게 반응합니다. 그만큼 기준이 높습니다.",
+      points: [
+        "일을 마무리한 뒤에도 몇 번이고 다시 확인합니다.",
+        "칭찬을 받아도 다음에 대한 걱정이 먼저 떠오릅니다.",
+        "실수 하나를 오래 기억하고 같은 자리에서 조심합니다.",
+        "결정을 미루는 대신 준비를 더 단단히 합니다."
+      ],
+      line: "같은 성향이라도 -T는 결정을 내린 뒤에도 점검을 멈추지 않습니다. 완성도가 올라가는 대신, 스스로를 채찍질하는 시간이 길어집니다.",
+      tip: "확인은 정해 둔 횟수까지로 끝내고, 그 뒤에는 넘기는 연습이 도움이 됩니다."
+    }
+  };
+
+  /* -A와 -T가 만드는 차이 */
+  var AT_DIFF = [
+    { k: "A", label: "자기확신형(-A)", text: "결정 뒤 미련이 적고, 감정이 쉽게 흔들리지 않으며, 자기 판단을 먼저 믿습니다." },
+    { k: "T", label: "신중형(-T)", text: "결정 뒤에도 다시 확인하고, 남의 평가에 민감하며, 만족할 때까지 다듬습니다." }
+  ];
+
+  var MAP_ORDER = ["ISTJ", "ISFJ", "INFJ", "INTJ", "ISTP", "ISFP", "INFP", "INTP", "ESTP", "ESFP", "ENFP", "ENTP", "ESTJ", "ESFJ", "ENFJ", "ENTJ"];
+
+  function el(id) { return document.getElementById(id); }
+  function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
+  function drop(k) { try { localStorage.removeItem(KEY + k); } catch (e) {} }
+
+  var startScreen = el("mbti-start");
+  var quizScreen = el("mbti-quiz");
+  var resultScreen = el("mbti-result");
+  var qText = el("mbti-q-text");
+  var qIndex = el("mbti-qindex");
+  var qTag = el("mbti-q-tag");
+  var qNum = el("mbti-qnum");
+  var track = el("mbti-track");
+  var quizBody = el("mbti-quiz-body");
+  var scaleBox = el("mbti-scale");
+  var prevBtn = el("mbti-prev");
+  var hint = el("mbti-quiz-hint");
+  var toast = el("mbti-toast");
+
+  var answers = [];
+  var idx = 0;
+  var locked = false;
+  var readyAt = 0;
+  var toastTimer = null;
+  var lastScore = null;
+
+  var reduceMotion = function () {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  /* ── 진행 표시 만들기 ─────────────────────── */
+  var ticks = [];
+  (function buildTicks() {
+    var i, s;
+    for (i = 0; i < TOTAL; i += 1) {
+      s = document.createElement("span");
+      track.appendChild(s);
+      ticks.push(s);
+    }
+  }());
+
+  /* 5점 척도 버튼 */
+  (function buildScale() {
+    var i, j, b, meter, bar, label, check;
+    for (i = 0; i < SCALE.length; i += 1) {
+      b = document.createElement("button");
+      b.type = "button";
+      b.className = "mbti-scale-btn";
+      b.setAttribute("data-value", String(i + 1));
+      b.setAttribute("aria-pressed", "false");
+
+      meter = document.createElement("span");
+      meter.className = "mbti-meter";
+      meter.setAttribute("aria-hidden", "true");
+      for (j = 0; j < 5; j += 1) {
+        bar = document.createElement("i");
+        if (j <= i) { bar.className = "is-on"; }
+        meter.appendChild(bar);
+      }
+
+      label = document.createElement("span");
+      label.className = "mbti-scale-label";
+      label.textContent = SCALE[i];
+
+      check = document.createElement("span");
+      check.className = "mbti-check";
+      check.setAttribute("aria-hidden", "true");
+      check.textContent = "✓";
+
+      b.appendChild(meter);
+      b.appendChild(label);
+      b.appendChild(check);
+      scaleBox.appendChild(b);
+    }
+  }());
+
+  function paintProgress() {
+    var i, now = idx + 1;
+    for (i = 0; i < TOTAL; i += 1) {
+      ticks[i].className = answers[i] ? "is-done" : "";
+      if (i === idx) { ticks[i].className += " is-now"; }
+    }
+    qNum.textContent = (now < 10 ? "0" : "") + now;
+    qIndex.textContent = String(now);
+  }
+
+  function showScreen(which) {
+    startScreen.hidden = which !== "start";
+    quizScreen.hidden = which !== "quiz";
+    resultScreen.hidden = which !== "result";
+    var node = which === "start" ? startScreen : (which === "quiz" ? quizScreen : resultScreen);
+    if (reduceMotion()) { return; }
+    node.classList.remove("mbti-anim");
+    /* 강제로 리플로우시켜 애니메이션을 다시 시작 */
+    void node.offsetWidth;
+    node.classList.add("mbti-anim");
+  }
+
+  function toastMsg(msg) {
+    toast.textContent = msg;
+    toast.classList.add("is-on");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { toast.classList.remove("is-on"); }, 2400);
+  }
+
+  /* ── 진행 화면 ─────────────────────────────── */
+  function renderQuestion() {
+    var q = QS[idx];
+    qText.textContent = q.q;
+    qTag.textContent = q.c;
+
+    var btns = scaleBox.querySelectorAll(".mbti-scale-btn");
+    var i, v;
+    for (i = 0; i < btns.length; i += 1) {
+      v = parseInt(btns[i].getAttribute("data-value"), 10);
+      if (answers[idx] === v) {
+        btns[i].classList.add("is-picked");
+        btns[i].setAttribute("aria-pressed", "true");
+      } else {
+        btns[i].classList.remove("is-picked");
+        btns[i].setAttribute("aria-pressed", "false");
+      }
+    }
+
+    prevBtn.disabled = idx === 0;
+    hint.textContent = idx === TOTAL - 1 ? "마지막 질문입니다" : "평소의 나와 가까운 쪽으로";
+    readyAt = new Date().getTime() + 80;
+    paintProgress();
+
+    if (reduceMotion()) { return; }
+    quizBody.classList.remove("mbti-anim");
+    void quizBody.offsetWidth;
+    quizBody.classList.add("mbti-anim");
+  }
+
+  function pick(value) {
+    if (locked) { return; }
+    /* 다음 문항으로 넘어간 직후의 덧타기를 막습니다. */
+    if (new Date().getTime() < readyAt) { return; }
+    var i, btns = scaleBox.querySelectorAll(".mbti-scale-btn");
+    for (i = 0; i < btns.length; i += 1) {
+      var on = parseInt(btns[i].getAttribute("data-value"), 10) === value;
+      if (on) {
+        btns[i].classList.add("is-picked");
+        btns[i].setAttribute("aria-pressed", "true");
+      } else {
+        btns[i].classList.remove("is-picked");
+        btns[i].setAttribute("aria-pressed", "false");
+      }
+    }
+    answers[idx] = value;
+    store("a" + (idx + 1), String(value));
+    paintProgress();
+
+    locked = true;
+    setTimeout(function () {
+      locked = false;
+      if (idx < TOTAL - 1) {
+        idx += 1;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, reduceMotion() ? 60 : 200);
+  }
+
+  function goPrev() {
+    if (idx === 0 || locked) { return; }
+    idx -= 1;
+    renderQuestion();
+  }
+
+  /* ── 채점 ─────────────────────────────────── */
+  function functionScores() {
+    var sum = {}, cnt = {}, i, f;
+    for (i = 0; i < FNS.length; i += 1) { sum[FNS[i]] = 0; cnt[FNS[i]] = 0; }
+    for (i = 0; i < TOTAL; i += 1) {
+      f = QS[i].f;
+      /* 다섯 번째 지표(A/T) 문항은 여덟 기능 점수에서 빼놓습니다. */
+      if (!FN_INFO[f]) { continue; }
+      sum[f] += answers[i] || 3;
+      cnt[f] += 1;
+    }
+    var pct = {};
+    for (i = 0; i < FNS.length; i += 1) {
+      f = FNS[i];
+      /* 6문항 × 1~5 → 0~100% */
+      pct[f] = Math.round(((sum[f] - cnt[f]) / (cnt[f] * 4)) * 100);
+    }
+    return pct;
+  }
+
+  function rankTypes(pct) {
+    var code, st, i, raw, list = [];
+    for (code in STACKS) {
+      if (!STACKS.hasOwnProperty(code)) { continue; }
+      st = STACKS[code];
+      raw = 0;
+      for (i = 0; i < 4; i += 1) { raw += pct[st[i]] * STACK_WEIGHT[i]; }
+      list.push({ code: code, raw: raw });
+    }
+    list.sort(function (a, b) { return b.raw - a.raw; });
+    /* 이론상 최대 215점(네 자리 모두 100%)·최소 -15점을 0~100%로 옮깁니다. */
+    list.forEach(function (t) {
+      t.pct = Math.max(0, Math.min(100, Math.round((t.raw + 15) / 2.3)));
+    });
+    return list;
+  }
+
+  function axisList(pct, at) {
+    var e = pct.Ne + pct.Se + pct.Te + pct.Fe;
+    var introv = pct.Ni + pct.Si + pct.Ti + pct.Fi;
+    var all = e + introv || 1;
+    var sn = pct.Si + pct.Se + pct.Ni + pct.Ne || 1;
+    var tf = pct.Ti + pct.Te + pct.Fi + pct.Fe || 1;
+    var jp = pct.Te + pct.Fe + pct.Ne + pct.Se || 1;
+
+    var lefts = [
+      Math.round((e / all) * 100),
+      Math.round(((pct.Si + pct.Se) / sn) * 100),
+      Math.round(((pct.Ti + pct.Te) / tf) * 100),
+      Math.round(((pct.Te + pct.Fe) / jp) * 100)
+    ];
+
+    var list = AXES.slice(0, 4).map(function (a, i) {
+      var lp = lefts[i];
+      return {
+        axis: a,
+        left: a.l,
+        right: a.r,
+        leftName: a.lName,
+        rightName: a.rName,
+        leftPct: lp,
+        rightPct: 100 - lp,
+        letter: lp >= 50 ? a.l : a.r
+      };
+    });
+
+    if (at) {
+      var a5 = AXES[4];
+      list.push({
+        axis: a5,
+        left: a5.l,
+        right: a5.r,
+        leftName: a5.lName,
+        rightName: a5.rName,
+        leftPct: at.a,
+        rightPct: at.t,
+        letter: at.side
+      });
+    }
+    return list;
+  }
+
+  /* A/T 점수: 4문항씩 0~100%로 만든 뒤 두 점수의 비율을 냅니다. */
+  function atScores() {
+    var i, q, aRaw = 0, tRaw = 0, aMax = 0, tMax = 0;
+    for (i = 0; i < TOTAL; i += 1) {
+      q = QS[i];
+      if (q.f === "A") { aRaw += (answers[i] || 3) - 1; aMax += 4; }
+      else if (q.f === "T") { tRaw += (answers[i] || 3) - 1; tMax += 4; }
+    }
+    var aNorm = aMax ? (aRaw / aMax) * 100 : 0;
+    var tNorm = tMax ? (tRaw / tMax) * 100 : 0;
+    /* 두 점수가 같을 때는 신중 쪽에 아주 작은 가중치를 두어 -T로 판정합니다. */
+    var share = (aNorm + tNorm) === 0 ? 49 : (aNorm / (aNorm + tNorm * 1.015)) * 100;
+    var side = share >= 50 ? "A" : "T";
+    var aPct = Math.round(share);
+    if (side === "A" && aPct < 51) { aPct = 51; }
+    if (side === "T" && aPct > 49) { aPct = 49; }
+    return { side: side, a: aPct, t: 100 - aPct, aRaw: aRaw, tRaw: tRaw };
+  }
+
+  function computeAll() {
+    var pct = functionScores();
+    var rank = rankTypes(pct);
+    var at = atScores();
+    return { fn: pct, rank: rank, at: at, axes: axisList(pct, at) };
+  }
+
+  function finish() {
+    var s = computeAll();
+    var code = s.rank[0].code;
+    store("type", code);
+    store("type2", s.rank[1].code);
+    store("fit", String(s.rank[0].pct));
+    store("fn", FNS.map(function (f) { return f + ":" + s.fn[f]; }).join(","));
+    store("axes", s.axes.map(function (x) { return x.leftPct; }).join(","));
+    store("ats", s.at.side);
+    store("atp", String(s.at.a));
+    store("ts", String(new Date().getTime()));
+    lastScore = s;
+    renderResult(s);
+    showScreen("result");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ── 결과 그리기 ───────────────────────────── */
+  function renderResult(s) {
+    var code = s.rank[0].code;
+    var second = s.rank[1];
+    var t = TYPES[code];
+    var stack = STACKS[code];
+    var at = s.at;
+    var atInfo = AT_INFO[at.side];
+
+    el("mbti-code").innerHTML = code + '<span class="mbti-code-at">' + atInfo.code + "</span>";
+    el("mbti-alias").textContent = t.alias;
+    el("mbti-tag").textContent = "“" + t.tag + "”";
+    el("mbti-desc").textContent = t.desc;
+
+    /* 다섯 번째 지표 배지 */
+    var badge = el("mbti-at-badge");
+    badge.textContent = "";
+    badge.appendChild(document.createTextNode(atInfo.label + " "));
+    var badgeCode = document.createElement("b");
+    badgeCode.textContent = atInfo.code;
+    badge.appendChild(badgeCode);
+
+    /* 다섯 번째 지표 카드 */
+    var atPct = at.side === "A" ? at.a : at.t;
+    el("mbti-at-label").textContent = atInfo.label;
+    el("mbti-at-code").textContent = atInfo.code;
+    el("mbti-at-pct").textContent = atPct + "%";
+    el("mbti-at-lead").textContent = atInfo.lead;
+    var atList = el("mbti-at-list");
+    atList.textContent = "";
+    atInfo.points.forEach(function (v) {
+      var li = document.createElement("li");
+      li.textContent = v;
+      atList.appendChild(li);
+    });
+    el("mbti-at-line").textContent = atInfo.line;
+    var diff = el("mbti-at-diff");
+    diff.textContent = "";
+    AT_DIFF.forEach(function (d) {
+      var p = document.createElement("p");
+      if (d.k === at.side) { p.className = "is-me"; }
+      var b = document.createElement("b");
+      b.textContent = d.label;
+      var sp = document.createElement("span");
+      sp.textContent = d.text;
+      p.appendChild(b);
+      p.appendChild(sp);
+      diff.appendChild(p);
+    });
+    el("mbti-at-foot").textContent = "자기확신과 신중 점수가 같게 나오면 신중형(-T)으로 판정합니다. " + atInfo.tip;
+
+    /* 적합도 · 주기능 칩 */
+    var fitrow = el("mbti-fitrow");
+    fitrow.textContent = "";
+    [[String(s.rank[0].pct) + "%", "적합도"],
+     [stack[0], FN_INFO[stack[0]].name + " · 주기능"],
+     [stack[1], FN_INFO[stack[1]].name + " · 부기능"],
+     [atInfo.code, atInfo.label + " " + atPct + "%"]].forEach(function (pair) {
+      var chip = document.createElement("span");
+      chip.className = "mbti-fit";
+      var b = document.createElement("b");
+      b.textContent = pair[0];
+      var sp = document.createElement("span");
+      sp.textContent = pair[1];
+      chip.appendChild(b);
+      chip.appendChild(sp);
+      fitrow.appendChild(chip);
+    });
+
+    /* 2순위 */
+    el("mbti-near-code").textContent = second.code;
+    el("mbti-near-alias").textContent = TYPES[second.code].alias;
+    el("mbti-near-pct").textContent = second.pct + "%";
+    var gap = s.rank[0].pct - second.pct;
+    var n1 = STACKS[code][0], n2 = STACKS[second.code][0];
+    var note;
+    if (gap <= 3) {
+      note = "1순위와 " + gap + "%p 차이로 거의 붙어 있습니다. 두 유형을 함께 읽으면 더 정확합니다.";
+    } else if (gap <= 10) {
+      note = "1순위와 " + gap + "%p 차이입니다. " + code + " 쪽이 조금 더 가깝습니다.";
+    } else {
+      note = "1순위와 " + gap + "%p 차이로 " + code + " 쪽이 뚜렷하게 가깝습니다.";
+    }
+    if (n1 === n2) {
+      note += " 두 유형 모두 " + n1 + "(" + FN_INFO[n1].name + ")를 주기능으로 씁니다.";
+    } else {
+      note += " 두 유형의 주기능은 " + n1 + "(" + FN_INFO[n1].name + ")와 " + n2 + "(" + FN_INFO[n2].name + ")로 갈립니다.";
+    }
+    el("mbti-near-note").textContent = note;
+
+    /* 8기능 막대 (높은 순) */
+    var fnsBox = el("mbti-fns");
+    fnsBox.textContent = "";
+    var order = FNS.slice().sort(function (a, b) { return s.fn[b] - s.fn[a]; });
+    var bars = [];
+    order.forEach(function (f, i) {
+      var info = FN_INFO[f];
+      var row = document.createElement("div");
+      row.className = "mbti-fn" + (i < 2 ? " is-top" : "");
+      row.style.setProperty("--c", info.color);
+
+      var top = document.createElement("div");
+      top.className = "mbti-fn-top";
+
+      var rk = document.createElement("span");
+      rk.className = "mbti-fn-rank";
+      rk.textContent = String(i + 1);
+
+      var codeEl = document.createElement("span");
+      codeEl.className = "mbti-fn-code";
+      codeEl.textContent = f;
+
+      var nameEl = document.createElement("span");
+      nameEl.className = "mbti-fn-name";
+      nameEl.textContent = info.name;
+
+      var pctEl = document.createElement("span");
+      pctEl.className = "mbti-fn-pct";
+      pctEl.textContent = s.fn[f] + "%";
+
+      top.appendChild(rk);
+      top.appendChild(codeEl);
+      top.appendChild(nameEl);
+      if (i < 2) {
+        var badge = document.createElement("span");
+        badge.className = "mbti-fn-badge";
+        badge.textContent = "주력";
+        top.appendChild(badge);
+      }
+      top.appendChild(pctEl);
+
+      var bar = document.createElement("div");
+      bar.className = "mbti-fn-bar";
+      var fill = document.createElement("i");
+      bar.appendChild(fill);
+      bars.push({ fill: fill, pct: s.fn[f] });
+
+      var desc = document.createElement("p");
+      desc.className = "mbti-fn-desc";
+      desc.textContent = info.desc;
+
+      row.appendChild(top);
+      row.appendChild(bar);
+      row.appendChild(desc);
+      fnsBox.appendChild(row);
+    });
+
+    /* 기능 배열 */
+    var stackBox = el("mbti-stack");
+    stackBox.textContent = "";
+    STACK_LABEL.forEach(function (label, i) {
+      var f = stack[i];
+      var cell = document.createElement("div");
+      cell.className = "mbti-stack-cell";
+      cell.style.setProperty("--c", FN_INFO[f].color);
+
+      var sp = document.createElement("span");
+      sp.textContent = label;
+
+      var b = document.createElement("b");
+      b.textContent = f;
+      var em = document.createElement("em");
+      em.textContent = FN_INFO[f].name;
+      b.appendChild(em);
+
+      var small = document.createElement("small");
+      small.textContent = s.fn[f] + "%";
+
+      cell.appendChild(sp);
+      cell.appendChild(b);
+      cell.appendChild(small);
+      stackBox.appendChild(cell);
+    });
+
+    /* 지표 막대 */
+    var axesBox = el("mbti-axes");
+    axesBox.textContent = "";
+    s.axes.forEach(function (x) {
+      var row = document.createElement("div");
+      row.className = "mbti-axis";
+      row.style.setProperty("--c", x.axis.color);
+
+      var head = document.createElement("div");
+      head.className = "mbti-axis-head";
+      var title = document.createElement("span");
+      title.className = "mbti-axis-title";
+      title.textContent = x.axis.title;
+      head.appendChild(title);
+
+      var bar = document.createElement("div");
+      bar.className = "mbti-axis-bar";
+      var li = document.createElement("i");
+      li.style.width = x.leftPct + "%";
+      if (x.leftPct >= 50) { li.className = "is-dom"; }
+      var ri = document.createElement("i");
+      ri.style.width = x.rightPct + "%";
+      if (x.leftPct < 50) { ri.className = "is-dom"; }
+      bar.appendChild(li);
+      bar.appendChild(ri);
+
+      var foot = document.createElement("div");
+      foot.className = "mbti-axis-head";
+      var lf = document.createElement("span");
+      lf.className = "mbti-axis-side";
+      if (x.leftPct >= 50) { lf.className += " is-dom"; }
+      var lfb = document.createElement("b");
+      lfb.textContent = x.left;
+      var lfs = document.createElement("span");
+      lfs.textContent = x.leftName + " " + x.leftPct + "%";
+      lf.appendChild(lfb);
+      lf.appendChild(lfs);
+
+      var rf = document.createElement("span");
+      rf.className = "mbti-axis-side";
+      if (x.rightPct > 50) { rf.className += " is-dom"; }
+      var rfb = document.createElement("b");
+      rfb.textContent = x.right;
+      var rfs = document.createElement("span");
+      rfs.textContent = x.rightName + " " + x.rightPct + "%";
+      rf.appendChild(rfb);
+      rf.appendChild(rfs);
+
+      foot.appendChild(lf);
+      foot.appendChild(rf);
+
+      row.appendChild(head);
+      row.appendChild(bar);
+      row.appendChild(foot);
+      axesBox.appendChild(row);
+    });
+
+    /* 16유형 지도 */
+    var map = el("mbti-map");
+    map.textContent = "";
+    MAP_ORDER.forEach(function (c) {
+      var cell = document.createElement("span");
+      cell.textContent = c;
+      if (c === code) { cell.className = "is-me"; }
+      else if (c === second.code) { cell.className = "is-second"; }
+      map.appendChild(cell);
+    });
+
+    /* 강점 / 주의 */
+    var good = el("mbti-good");
+    var care = el("mbti-care");
+    good.textContent = "";
+    care.textContent = "";
+    t.good.forEach(function (v) {
+      var li = document.createElement("li");
+      li.textContent = v;
+      good.appendChild(li);
+    });
+    t.care.forEach(function (v) {
+      var li = document.createElement("li");
+      li.textContent = v;
+      care.appendChild(li);
+    });
+
+    /* 어울리는 유형 */
+    var mt = el("mbti-match");
+    mt.textContent = "";
+    t.match.forEach(function (pair) {
+      var code2 = pair[0];
+      var li = document.createElement("li");
+      var b = document.createElement("b");
+      b.textContent = code2;
+      var sp = document.createElement("span");
+      var i = document.createElement("i");
+      i.textContent = TYPES[code2] ? TYPES[code2].alias : code2;
+      sp.appendChild(i);
+      sp.appendChild(document.createTextNode(" — " + pair[1]));
+      li.appendChild(b);
+      li.appendChild(sp);
+      mt.appendChild(li);
+    });
+
+    var copyBtn = el("mbti-copy");
+    copyBtn.setAttribute("data-copied", "0");
+    copyBtn.textContent = "결과 요약 복사하기";
+    var box = el("mbti-copybox");
+    if (box) { box.open = false; el("mbti-copy-text").value = ""; }
+
+    /* 막대는 화면에 붙은 뒤에 채워 애니메이션 */
+    setTimeout(function () {
+      bars.forEach(function (b) { b.fill.style.width = b.pct + "%"; });
+    }, reduceMotion() ? 0 : 120);
+  }
+
+  /* ── 결과 요약 / 복사 ───────────────────────── */
+  function summaryText() {
+    var s = lastScore;
+    if (!s) { s = storedScore(); }
+    if (!s) { return ""; }
+    var code = s.rank[0].code;
+    var t = TYPES[code];
+    var stack = STACKS[code];
+    var at = s.at;
+    var atInfo = AT_INFO[at.side];
+    var atPct = at.side === "A" ? at.a : at.t;
+    var lines = [];
+
+    lines.push("[정통 16성향 테스트 · 56문항 8기능 + A/T 정밀 진단]");
+    lines.push(code + atInfo.code + " · " + t.alias + "  (적합도 " + s.rank[0].pct + "%)");
+    lines.push("· 다섯 번째 지표: " + atInfo.label + "(" + atInfo.code + ") · 자기확신 " + at.a + "% / 신중 " + at.t + "%");
+    lines.push("“" + t.tag + "”");
+    lines.push("");
+    lines.push(t.desc);
+    lines.push("");
+    lines.push("· 기능 배열: " + stack.map(function (f, i) { return STACK_LABEL[i] + " " + f; }).join(" / "));
+    lines.push("· 2순위 성향: " + s.rank[1].code + " " + TYPES[s.rank[1].code].alias + " (" + s.rank[1].pct + "%)");
+    lines.push("");
+    lines.push("[8가지 심리 기능 점수]");
+    FNS.slice().sort(function (a, b) { return s.fn[b] - s.fn[a]; }).forEach(function (f, i) {
+      lines.push((i + 1) + ". " + f + " " + FN_INFO[f].name + " " + s.fn[f] + "% — " + FN_INFO[f].desc);
+    });
+    lines.push("");
+    lines.push("[다섯 가지 지표 비율]");
+    s.axes.forEach(function (x) {
+      var leftWins = x.leftPct >= 50;
+      var face = leftWins ? x.leftName : x.rightName;
+      var gate = leftWins ? x.rightName : x.leftName;
+      var fp = leftWins ? x.leftPct : x.rightPct;
+      lines.push("· " + x.axis.title + ": " + face + " " + fp + "% / " + gate + " " + (100 - fp) + "%");
+    });
+    lines.push("");
+    lines.push("[다섯 번째 지표 · " + atInfo.label + atInfo.code + " " + atPct + "%]");
+    lines.push(atInfo.lead);
+    atInfo.points.forEach(function (v) { lines.push("· " + v); });
+    lines.push(atInfo.line);
+    lines.push("→ " + atInfo.tip);
+    lines.push("");
+    lines.push("[강점]");
+    t.good.forEach(function (v) { lines.push("· " + v); });
+    lines.push("");
+    lines.push("[주의할 점]");
+    t.care.forEach(function (v) { lines.push("· " + v); });
+    lines.push("");
+    lines.push("[잘 어울리는 유형]");
+    t.match.forEach(function (p) {
+      lines.push("· " + p[0] + " " + (TYPES[p[0]] ? TYPES[p[0]].alias : "") + " — " + p[1]);
+    });
+    return lines.join("\n");
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "-9999px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      if (ta.setSelectionRange) { ta.setSelectionRange(0, text.length); }
+      ok = document.execCommand("copy");
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function afterCopy(ok, text) {
+    var btn = el("mbti-copy");
+    if (ok) {
+      btn.setAttribute("data-copied", "1");
+      btn.textContent = "복사했어요 ✓";
+      toastMsg("결과 요약을 복사했습니다. 붙여넣기가 안 되면 아래 ‘결과 요약 전체 보기’를 이용해 주세요.");
+      setTimeout(function () {
+        btn.setAttribute("data-copied", "0");
+        btn.textContent = "결과 요약 복사하기";
+      }, 2200);
+    } else {
+      showCopyBox(text);
+    }
+  }
+
+  /* 자동 복사가 막힌 화면(앱 안 등)에서는 고를 수 있는 글자로 펼쳐 줍니다. */
+  function showCopyBox(text) {
+    var box = el("mbti-copybox");
+    var ta = el("mbti-copy-text");
+    if (!box || !ta) { return; }
+    ta.value = text;
+    box.open = true;
+    toastMsg("자동 복사가 막혀 있어요. 펼쳐진 글을 길게 눌러 복사해 주세요.");
+    try {
+      ta.focus();
+      ta.setSelectionRange(0, text.length);
+    } catch (e) {}
+    try {
+      box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    } catch (e) {}
+  }
+
+  function doCopy() {
+    var text = summaryText();
+    if (!text) { return; }
+    var clip = navigator.clipboard;
+    if (clip && clip.writeText) {
+      try {
+        clip.writeText(text).then(
+          function () { afterCopy(true, text); },
+          function () { afterCopy(legacyCopy(text), text); }
+        );
+        return;
+      } catch (e) {}
+    }
+    afterCopy(legacyCopy(text), text);
+  }
+
+  /* ── 저장된 결과 되살리기 ───────────────────── */
+  function storedAt() {
+    var side = read("ats");
+    if (side !== "A" && side !== "T") { return null; }
+    var aPct = parseInt(read("atp"), 10);
+    if (isNaN(aPct)) { aPct = side === "A" ? 60 : 40; }
+    if (side === "A" && aPct < 51) { aPct = 51; }
+    if (side === "T" && aPct > 49) { aPct = 49; }
+    return { side: side, a: aPct, t: 100 - aPct };
+  }
+
+  function storedScore() {
+    var code = read("type");
+    if (!code || !TYPES[code] || !STACKS[code]) { return null; }
+    var at = storedAt();
+    if (!at) { return null; }
+    var raw = read("fn");
+    if (!raw) { return null; }
+    var pct = {}, i, pair, parts = raw.split(",");
+    for (i = 0; i < parts.length; i += 1) {
+      pair = parts[i].split(":");
+      if (pair.length === 2 && FN_INFO[pair[0]]) {
+        pct[pair[0]] = parseInt(pair[1], 10) || 0;
+      }
+    }
+    for (i = 0; i < FNS.length; i += 1) {
+      if (typeof pct[FNS[i]] !== "number") { return null; }
+    }
+    var rank = rankTypes(pct);
+    var want2 = read("type2");
+    /* 저장된 1·2순위를 그대로 살립니다(계산 순서가 달라져도 결과가 흔들리지 않도록). */
+    var first = { code: code, pct: parseInt(read("fit"), 10) || rank[0].pct };
+    var second = null;
+    for (i = 0; i < rank.length; i += 1) {
+      if (rank[i].code === want2) { second = rank[i]; }
+    }
+    if (!second) { second = (rank[0].code === code ? rank[1] : rank[0]); }
+    if (second.code === code) { second = rank[1]; }
+    return { fn: pct, rank: [first, second], at: at, axes: axisList(pct, at) };
+  }
+
+  /* ── 시작 / 재시작 ─────────────────────────── */
+  function beginFrom(index) {
+    idx = index;
+    renderQuestion();
+    showScreen("quiz");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function restart() {
+    var i;
+    for (i = 1; i <= TOTAL; i += 1) { drop("a" + i); }
+    answers = [];
+    beginFrom(0);
+  }
+
+  function syncStart() {
+    var answered = 0, i;
+    for (i = 0; i < TOTAL; i += 1) { if (answers[i]) { answered += 1; } }
+    var last = read("type");
+    var resumeBtn = el("mbti-resume-btn");
+    var lastBtn = el("mbti-last-btn");
+    var startBtn = el("mbti-start-btn");
+
+    if (answered > 0 && answered < TOTAL) {
+      resumeBtn.hidden = false;
+      resumeBtn.textContent = "이어서 하기 (" + answered + "/" + TOTAL + ")";
+      startBtn.textContent = "처음부터 다시 하기";
+    } else {
+      resumeBtn.hidden = true;
+      startBtn.textContent = answered === TOTAL ? "다시 테스트하기" : "테스트 시작하기";
+    }
+
+    if (last && TYPES[last] && answered === TOTAL && read("fn")) {
+      lastBtn.hidden = false;
+      lastBtn.textContent = "지난 결과 보기 · " + last + (storedAt() ? "-" + read("ats") : "");
+    } else {
+      lastBtn.hidden = true;
+    }
+  }
+
+  function loadAnswers() {
+    var i, v;
+    answers = [];
+    for (i = 0; i < TOTAL; i += 1) {
+      v = parseInt(read("a" + (i + 1)), 10);
+      answers.push(v >= 1 && v <= 5 ? v : null);
+    }
+  }
+
+  function firstUnanswered() {
+    var i;
+    for (i = 0; i < TOTAL; i += 1) { if (!answers[i]) { return i; } }
+    return TOTAL - 1;
+  }
+
+  /* ── 이벤트 ───────────────────────────────── */
+  el("mbti-start-btn").addEventListener("click", function () {
+    if (answers.filter(Boolean).length > 0) {
+      restart();
+    } else {
+      beginFrom(0);
+    }
+  });
+
+  el("mbti-resume-btn").addEventListener("click", function () {
+    beginFrom(firstUnanswered());
+  });
+
+  el("mbti-last-btn").addEventListener("click", function () {
+    var s = storedScore();
+    if (!s) { return; }
+    lastScore = s;
+    renderResult(s);
+    showScreen("result");
+    try { window.scrollTo(0, 0); } catch (e) {}
+  });
+
+  scaleBox.addEventListener("click", function (ev) {
+    var node = ev.target;
+    while (node && node !== scaleBox) {
+      if (node.getAttribute && node.getAttribute("data-value")) {
+        pick(parseInt(node.getAttribute("data-value"), 10));
+        return;
+      }
+      node = node.parentNode;
+    }
+  });
+
+  prevBtn.addEventListener("click", goPrev);
+  el("mbti-copy").addEventListener("click", doCopy);
+  el("mbti-restart").addEventListener("click", restart);
+
+  /* 펼치면 요약문을 채워 둔다(자동 복사가 안 되는 화면용) */
+  el("mbti-copybox").addEventListener("toggle", function () {
+    var box = this;
+    var ta = el("mbti-copy-text");
+    if (box.open && !ta.value) { ta.value = summaryText(); }
+  });
+
+  /* 키보드: 1~5 → 척도, ← → 이전 (테스트 화면에서만) */
+  document.addEventListener("keydown", function (ev) {
+    if (quizScreen.hidden) { return; }
+    var tag = ev.target && ev.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { return; }
+    var k = ev.key;
+    if (k >= "1" && k <= "5") { pick(parseInt(k, 10)); }
+    else if (k === "ArrowLeft") { goPrev(); }
+  });
+
+  /* ── 첫 상태 ──────────────────────────────── */
+  loadAnswers();
+  syncStart();
+  showScreen("start");
+}());
+</script>
+</body>
+</html>
