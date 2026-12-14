@@ -1735,9 +1735,9 @@
     var gap = s.rank[0].pct - second.pct;
     var n1 = STACKS[code][0], n2 = STACKS[second.code][0];
     var note;
-    if (gap <= 3) {
+    if (gap <= 15) {
       note = "1순위와 " + gap + "%p 차이로 거의 붙어 있습니다. 두 유형을 함께 읽으면 더 정확합니다.";
-    } else if (gap <= 10) {
+    } else if (gap <= 35) {
       note = "1순위와 " + gap + "%p 차이입니다. " + code + " 쪽이 조금 더 가깝습니다.";
     } else {
       note = "1순위와 " + gap + "%p 차이로 " + code + " 쪽이 뚜렷하게 가깝습니다.";
