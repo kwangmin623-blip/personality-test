@@ -8,6 +8,7 @@
 
 - 운영 사이트: M-puls (워드프레스)
 - 원본 미니앱: 피클 앱의 '정통 16성향 테스트' (🧠)
+- GitHub Pages: https://kwangmin623-blip.github.io/personality-test/ (워드프레스 빌드: .../wordpress/mbti-classic-wordpress.html)
 
 ---
 
@@ -59,7 +60,9 @@
 
 - **웹 페이지로만 볼 때**: `index.html`을 브라우저로 엽니다. 별도 서버가 필요 없습니다.
 - **워드프레스에 넣을 때**: `wordpress/mbti-classic-wordpress.html`의 내용을 '사용자 정의 HTML' 블록에 붙여 넣습니다.
-- **GitHub Pages**: `main` 브랜치 루트를 그대로 서비스합니다. 별도 빌드 단계가 없습니다.
+- **GitHub Pages**: 현재 게시 소스는 **`gh-pages` 브랜치 루트**입니다(피클 GitHub App에 Pages 설정 권한이 없어, `gh-pages` 브랜치가 자동 게시 소스로 잡혔습니다). 별도 빌드 단계는 없습니다.
+  - 그래서 고친 내용을 사이트에 반영하려면 두 브랜치를 함께 밀어야 합니다: `git push origin main && git push -f origin main:gh-pages`
+  - 저장소 Settings → Pages에서 Branch를 `main` / `(root)`로 바꾸면 이후 `main` 푸시만으로 반영됩니다.
 
 ## 문의·소유
 
