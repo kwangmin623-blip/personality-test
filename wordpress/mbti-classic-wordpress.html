@@ -101,6 +101,7 @@
       <p class="mbti-tag" id="mbti-tag"></p>
       <div class="mbti-at-badge" id="mbti-at-badge"></div>
       <div class="mbti-fitrow" id="mbti-fitrow"></div>
+      <p class="mbti-caution" id="mbti-caution" role="note" hidden></p>
       <p class="mbti-desc" id="mbti-desc"></p>
     </div>
 
@@ -121,7 +122,7 @@
     </div>
 
     <div class="mbti-section">
-      <h3 class="mbti-h3">다섯 가지 지표 비율<span class="mbti-h3-note">8기능 점수를 네 축으로 다시 묶고, 다섯 번째 축은 마음의 안정을 따로 잰 값입니다.</span></h3>
+      <h3 class="mbti-h3">다섯 가지 지표 비율<span class="mbti-h3-note">네 축은 내 유형과, 그 축의 글자만 반대인 가장 가까운 유형을 견주어 어느 쪽에 얼마나 더 가까운지 나타낸 값입니다. 다섯 번째 축은 마음의 안정을 따로 잰 값입니다.</span></h3>
       <div class="mbti-axes" id="mbti-axes"></div>
     </div>
 
@@ -176,7 +177,7 @@
       </div>
     </details>
 
-    <p class="mbti-note">적합도는 그 유형의 네 기능 자리(주기능·부기능·3차기능·열등기능)에 내 점수가 얼마나 맞는지를 0~100으로 옮긴 값입니다. 다섯 번째 지표는 자기확신형(-A) 4문항과 신중형(-T) 4문항을 따로 더한 뒤 두 점수의 비율로 계산합니다. 이 테스트는 공인된 심리검사가 아니라 자기 이해를 돕기 위한 콘텐츠이니 결과는 참고로만 봐 주세요. 문항과 결과 문구는 이 페이지를 위해 직접 작성했습니다.</p>
+    <p class="mbti-note">적합도는 내 여덟 기능 점수의 높낮이 모양이 그 유형의 기능 배열(주기능·부기능·3차기능·열등기능)과 얼마나 닮았는지를 0~100으로 나타낸 값입니다. 모든 문장에 비슷한 답을 고르면 모양이 생기지 않아 적합도가 낮게 나옵니다. 다섯 번째 지표는 자기확신형(-A) 4문항과 신중형(-T) 4문항을 따로 더한 뒤 두 점수의 비율로 계산합니다. 이 테스트는 공인된 심리검사가 아니라 자기 이해를 돕기 위한 콘텐츠이니 결과는 참고로만 봐 주세요. 문항과 결과 문구는 이 페이지를 위해 직접 작성했습니다.</p>
   </section>
 
   <div class="mbti-toast" id="mbti-toast" role="status" aria-live="polite"></div>
@@ -630,6 +631,18 @@
     color: var(--at);
   }
   #mp-mbti-app .mbti-fitrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  #mp-mbti-app .mbti-caution {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  #mp-mbti-app .mbti-caution[hidden] { display: none; }
   #mp-mbti-app .mbti-fit {
     display: inline-flex;
     align-items: baseline;
@@ -1141,10 +1154,10 @@
     { f: "Ti", c: "판단", q: "남들이 당연하게 넘기는 부분에서 논리가 어긋난 곳을 찾는다." },
     { f: "A", c: "마음", q: "긴장되는 자리에서도 마음이 쉽게 가라앉고 침착함을 유지한다." },
     { f: "Se", c: "일상", q: "맛과 질감, 소리 같은 감각에 기분이 크게 좌우된다." },
-    { f: "Ni", c: "판단", q: "복잡한 이야기를 듣고 나면 핵심 한 줄로 남는다." },
+    { f: "Ni", c: "판단", q: "말로 설명하긴 어렵지만 ‘이건 되겠다, 안 되겠다’ 하는 감이 먼저 오고, 그 감이 잘 맞는 편이다." },
     { f: "Te", c: "업무", q: "결과가 숫자나 진행 상태로 보여야 제대로 됐는지 안다." },
     { f: "Si", c: "일상", q: "내 몸의 리듬(식사·수면)이 흐트러지면 금방 티가 난다." },
-    { f: "Se", c: "판단", q: "눈앞에서 벌어지는 변화에 몸이 먼저 반응한다." },
+    { f: "Se", c: "일상", q: "운동이나 손으로 하는 일은 설명을 듣기보다 직접 해 보면서 금방 익힌다." },
     { f: "Ti", c: "판단", q: "어떤 주장이 마음에 들어도 근거가 약하면 받아들이기 어렵다." },
     { f: "Te", c: "업무", q: "목표가 정해지면 순서와 역할을 바로 정리한다." },
     { f: "T", c: "마음", q: "잘된 일보다 아쉬웠던 부분이 오래 남아 마음을 괴롭힌다." },
@@ -1499,40 +1512,71 @@
     return pct;
   }
 
+  /* 여덟 기능 점수가 서로 얼마나 벌어져 있는지(표준편차, 0~50). */
+  function spreadOf(pct) {
+    var i, mean = 0, v = 0;
+    for (i = 0; i < FNS.length; i += 1) { mean += pct[FNS[i]]; }
+    mean /= FNS.length;
+    for (i = 0; i < FNS.length; i += 1) { v += Math.pow(pct[FNS[i]] - mean, 2); }
+    return Math.sqrt(v / FNS.length);
+  }
+
+  /* 유형 순위: 내 여덟 기능 점수의 높낮이 모양이 각 유형의 기능 배열
+     (주기능 1 · 부기능 0.75 · 3차기능 0.4 · 열등기능 -0.15, 나머지 0)과
+     얼마나 닮았는지 상관계수(-1~1)로 잽니다. 모든 기능을 똑같이 높게(또는 낮게)
+     고른 몫은 빠지므로, 한쪽으로 몰아 답하면 적합도가 부풀지 않습니다.
+     순위 자체는 가중합 방식과 같습니다. */
   function rankTypes(pct) {
-    var code, st, i, raw, list = [];
+    var code, st, i, f, list = [];
+    var mean = 0, sp = 0;
+    for (i = 0; i < FNS.length; i += 1) { mean += pct[FNS[i]]; }
+    mean /= FNS.length;
+    for (i = 0; i < FNS.length; i += 1) { sp += Math.pow(pct[FNS[i]] - mean, 2); }
+    /* 기능 배열 가중치의 평균은 2/8, 편차 제곱합은 모든 유형이 같습니다. */
+    var wMean = 0, wSS = 0;
+    for (i = 0; i < 4; i += 1) { wMean += STACK_WEIGHT[i]; }
+    wMean /= FNS.length;
+    for (i = 0; i < 4; i += 1) { wSS += Math.pow(STACK_WEIGHT[i] - wMean, 2); }
+    wSS += (FNS.length - 4) * Math.pow(wMean, 2);
     for (code in STACKS) {
       if (!STACKS.hasOwnProperty(code)) { continue; }
       st = STACKS[code];
-      raw = 0;
-      for (i = 0; i < 4; i += 1) { raw += pct[st[i]] * STACK_WEIGHT[i]; }
-      list.push({ code: code, raw: raw });
+      var cov = 0;
+      for (i = 0; i < FNS.length; i += 1) {
+        f = FNS[i];
+        var w = st.indexOf(f) >= 0 ? STACK_WEIGHT[st.indexOf(f)] : 0;
+        cov += (pct[f] - mean) * (w - wMean);
+      }
+      var r = sp > 0 ? cov / Math.sqrt(sp * wSS) : 0;
+      /* 부동소수점 오차로 순위가 흔들리지 않게 소수 여섯째 자리에서 맞춥니다. */
+      list.push({ code: code, raw: Math.round(r * 1e6) / 1e6 });
     }
     list.sort(function (a, b) { return b.raw - a.raw; });
-    /* 이론상 최대 215점(네 자리 모두 100%)·최소 -15점을 0~100%로 옮깁니다. */
     list.forEach(function (t) {
-      t.pct = Math.max(0, Math.min(100, Math.round((t.raw + 15) / 2.3)));
+      t.pct = Math.max(0, Math.min(100, Math.round(t.raw * 100)));
     });
     return list;
   }
 
-  function axisList(pct, at) {
-    var e = pct.Ne + pct.Se + pct.Te + pct.Fe;
-    var introv = pct.Ni + pct.Si + pct.Ti + pct.Fi;
-    var all = e + introv || 1;
-    var sn = pct.Si + pct.Se + pct.Ni + pct.Ne || 1;
-    var tf = pct.Ti + pct.Te + pct.Fi + pct.Fe || 1;
-    var jp = pct.Te + pct.Fe + pct.Ne + pct.Se || 1;
+  /* 네 축 비율: 결과 유형과, 그 축의 글자만 반대인 유형 중 가장 잘 맞는 유형의
+     적합도(상관) 차이로 냅니다. 그래서 막대의 우세 쪽은 언제나 결과 유형의 글자와
+     같고, 차이가 클수록 한쪽으로 기웁니다(최대 95%). code를 주면 그 유형을 기준으로 삼습니다. */
+  function axisList(rank, at, code) {
+    var top = rank[0], i;
+    if (code) {
+      for (i = 0; i < rank.length; i += 1) {
+        if (rank[i].code === code) { top = rank[i]; }
+      }
+    }
 
-    var lefts = [
-      Math.round((e / all) * 100),
-      Math.round(((pct.Si + pct.Se) / sn) * 100),
-      Math.round(((pct.Ti + pct.Te) / tf) * 100),
-      Math.round(((pct.Te + pct.Fe) / jp) * 100)
-    ];
-
-    var list = AXES.slice(0, 4).map(function (a, i) {
-      var lp = lefts[i];
+    var list = AXES.slice(0, 4).map(function (a, k) {
+      var mine = top.code.charAt(k), other = null, j;
+      for (j = 0; j < rank.length; j += 1) {
+        if (rank[j].code.charAt(k) !== mine) { other = rank[j]; break; }
+      }
+      var gap = other ? top.raw - other.raw : 0;
+      var win = gap > 0 ? 50 + Math.max(1, Math.round(45 * Math.min(1, gap))) : 50;
+      var lp = mine === a.l ? win : 100 - win;
       return {
         axis: a,
         left: a.l,
@@ -1541,7 +1585,7 @@
         rightName: a.rName,
         leftPct: lp,
         rightPct: 100 - lp,
-        letter: lp >= 50 ? a.l : a.r
+        letter: mine
       };
     });
 
@@ -1584,8 +1628,14 @@
     var pct = functionScores();
     var rank = rankTypes(pct);
     var at = atScores();
-    return { fn: pct, rank: rank, at: at, axes: axisList(pct, at) };
+    return { fn: pct, rank: rank, at: at, axes: axisList(rank, at), spread: spreadOf(pct) };
   }
+
+  /* 여덟 기능 점수의 표준편차가 이보다 작으면 응답이 한쪽으로 몰려
+     유형 구분이 흐려진 것으로 보고 안내를 띄웁니다. */
+  var FLAT_SPREAD = 8;
+  function isFlat(s) { return s.spread < FLAT_SPREAD; }
+  var FLAT_MSG = "응답이 대부분 같은 쪽으로 몰려 있어 여덟 기능 사이의 차이가 거의 나지 않았습니다. 아래 유형은 참고로만 봐 주세요. 문장마다 평소의 나와 얼마나 가까운지 조금 더 나눠서 고르면 결과가 뚜렷해집니다.";
 
   function finish() {
     var s = computeAll();
@@ -1617,6 +1667,11 @@
     el("mbti-alias").textContent = t.alias;
     el("mbti-tag").textContent = "“" + t.tag + "”";
     el("mbti-desc").textContent = t.desc;
+
+    /* 응답 쏠림 안내 */
+    var caution = el("mbti-caution");
+    caution.textContent = FLAT_MSG;
+    caution.hidden = !isFlat(s);
 
     /* 다섯 번째 지표 배지 */
     var badge = el("mbti-at-badge");
@@ -1797,10 +1852,10 @@
       bar.className = "mbti-axis-bar";
       var li = document.createElement("i");
       li.style.width = x.leftPct + "%";
-      if (x.leftPct >= 50) { li.className = "is-dom"; }
+      if (x.letter === x.left) { li.className = "is-dom"; }
       var ri = document.createElement("i");
       ri.style.width = x.rightPct + "%";
-      if (x.leftPct < 50) { ri.className = "is-dom"; }
+      if (x.letter === x.right) { ri.className = "is-dom"; }
       bar.appendChild(li);
       bar.appendChild(ri);
 
@@ -1808,7 +1863,7 @@
       foot.className = "mbti-axis-head";
       var lf = document.createElement("span");
       lf.className = "mbti-axis-side";
-      if (x.leftPct >= 50) { lf.className += " is-dom"; }
+      if (x.letter === x.left) { lf.className += " is-dom"; }
       var lfb = document.createElement("b");
       lfb.textContent = x.left;
       var lfs = document.createElement("span");
@@ -1818,7 +1873,7 @@
 
       var rf = document.createElement("span");
       rf.className = "mbti-axis-side";
-      if (x.rightPct > 50) { rf.className += " is-dom"; }
+      if (x.letter === x.right) { rf.className += " is-dom"; }
       var rfb = document.createElement("b");
       rfb.textContent = x.right;
       var rfs = document.createElement("span");
@@ -1907,6 +1962,7 @@
 
     lines.push("[정통 16성향 테스트 · 56문항 8기능 + A/T 정밀 진단]");
     lines.push(code + atInfo.code + " · " + t.alias + "  (적합도 " + s.rank[0].pct + "%)");
+    if (isFlat(s)) { lines.push("※ " + FLAT_MSG); }
     lines.push("· 다섯 번째 지표: " + atInfo.label + "(" + atInfo.code + ") · 자기확신 " + at.a + "% / 신중 " + at.t + "%");
     lines.push("“" + t.tag + "”");
     lines.push("");
@@ -1922,7 +1978,7 @@
     lines.push("");
     lines.push("[다섯 가지 지표 비율]");
     s.axes.forEach(function (x) {
-      var leftWins = x.leftPct >= 50;
+      var leftWins = x.letter === x.left;
       var face = leftWins ? x.leftName : x.rightName;
       var gate = leftWins ? x.rightName : x.leftName;
       var fp = leftWins ? x.leftPct : x.rightPct;
@@ -2047,14 +2103,18 @@
     var rank = rankTypes(pct);
     var want2 = read("type2");
     /* 저장된 1·2순위를 그대로 살립니다(계산 순서가 달라져도 결과가 흔들리지 않도록). */
-    var first = { code: code, pct: parseInt(read("fit"), 10) || rank[0].pct };
+    /* 적합도는 저장된 기능 점수로 다시 계산합니다(예전 방식으로 저장된 값도 새 기준으로 보이도록). */
+    var first = null;
+    for (i = 0; i < rank.length; i += 1) {
+      if (rank[i].code === code) { first = rank[i]; }
+    }
     var second = null;
     for (i = 0; i < rank.length; i += 1) {
       if (rank[i].code === want2) { second = rank[i]; }
     }
     if (!second) { second = (rank[0].code === code ? rank[1] : rank[0]); }
     if (second.code === code) { second = rank[1]; }
-    return { fn: pct, rank: [first, second], at: at, axes: axisList(pct, at) };
+    return { fn: pct, rank: [first, second], at: at, axes: axisList(rank, at, code), spread: spreadOf(pct) };
   }
 
   /* ── 시작 / 재시작 ─────────────────────────── */
