@@ -134,13 +134,18 @@
   #mp-mbti-app .mbti-topline-no { font-family: "Barlow Condensed", Pretendard, sans-serif; letter-spacing: 0.1em; white-space: nowrap; }
 
   /* ── 시작 화면 ─────────────────────────────── */
-  #mp-mbti-app .mbti-cover { padding-top: clamp(18px, 6vh, 48px); }
+  #mp-mbti-app .mbti-cover { padding-top: clamp(18px, 6vh, 48px); text-align: center; }
   #mp-mbti-app .mbti-kicker {
     font-size: 11px;
     letter-spacing: 0.18em;
     color: var(--ink-3);
     text-transform: uppercase;
     margin-bottom: 12px;
+  }
+  #mp-mbti-app .mbti-cover-emoji {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 6px;
   }
   #mp-mbti-app .mbti-title {
     font-size: 30px;
@@ -149,7 +154,13 @@
     letter-spacing: -0.035em;
     margin-bottom: 12px;
   }
-  #mp-mbti-app .mbti-lede { font-size: 15px; color: var(--ink-2); line-height: 1.7; }
+  #mp-mbti-app .mbti-lede {
+    max-width: 26em;
+    margin: 0 auto;
+    font-size: 15px;
+    color: var(--ink-2);
+    line-height: 1.7;
+  }
 
   #mp-mbti-app .mbti-cover-fns {
     display: grid;
@@ -904,7 +915,8 @@
   <section class="mbti-screen" id="mbti-start">
     <div class="mbti-cover">
       <p class="mbti-kicker">정밀 진단 · 8가지 심리 기능 + 다섯 번째 지표</p>
-      <div style="font-size:64px;text-align:center">🐰</div><h1 class="mbti-title">최신 성격유형 검사</h1>
+      <div class="mbti-cover-emoji" aria-hidden="true">🐰</div>
+      <h1 class="mbti-title">최신 성격유형 검사</h1>
       <p class="mbti-lede">여덟 가지 심리 기능과 마음의 안정까지 5단계로 재어,<br>16가지 성향 중 가장 가까운 유형과<br>자기확신·신중 성향을 함께 알려 드립니다.</p>
     </div>
 
