@@ -464,6 +464,18 @@
     color: var(--at);
   }
   #mp-mbti-app .mbti-fitrow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  #mp-mbti-app .mbti-caution {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-2);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  #mp-mbti-app .mbti-caution[hidden] { display: none; }
   #mp-mbti-app .mbti-fit {
     display: inline-flex;
     align-items: baseline;
@@ -964,6 +976,7 @@
       <p class="mbti-tag" id="mbti-tag"></p>
       <div class="mbti-at-badge" id="mbti-at-badge"></div>
       <div class="mbti-fitrow" id="mbti-fitrow"></div>
+      <p class="mbti-caution" id="mbti-caution" role="note" hidden></p>
       <p class="mbti-desc" id="mbti-desc"></p>
     </div>
 
@@ -1039,7 +1052,7 @@
       </div>
     </details>
 
-    <p class="mbti-note">적합도는 그 유형의 네 기능 자리(주기능·부기능·3차기능·열등기능)에 내 점수가 얼마나 맞는지를 0~100으로 옮긴 값입니다. 다섯 번째 지표는 자기확신형(-A) 4문항과 신중형(-T) 4문항을 따로 더한 뒤 두 점수의 비율로 계산합니다. 이 테스트는 공인된 심리검사가 아니라 자기 이해를 돕기 위한 콘텐츠이니 결과는 참고로만 봐 주세요. 문항과 결과 문구는 이 페이지를 위해 직접 작성했습니다.</p>
+    <p class="mbti-note">적합도는 내 여덟 기능 점수의 높낮이 모양이 그 유형의 기능 배열(주기능·부기능·3차기능·열등기능)과 얼마나 닮았는지를 0~100으로 나타낸 값입니다. 모든 문장에 비슷한 답을 고르면 모양이 생기지 않아 적합도가 낮게 나옵니다. 다섯 번째 지표는 자기확신형(-A) 4문항과 신중형(-T) 4문항을 따로 더한 뒤 두 점수의 비율로 계산합니다. 이 테스트는 공인된 심리검사가 아니라 자기 이해를 돕기 위한 콘텐츠이니 결과는 참고로만 봐 주세요. 문항과 결과 문구는 이 페이지를 위해 직접 작성했습니다.</p>
   </section>
 
   <div class="mbti-toast" id="mbti-toast" role="status" aria-live="polite"></div>
@@ -1509,19 +1522,48 @@
     return pct;
   }
 
+  /* 여덟 기능 점수가 서로 얼마나 벌어져 있는지(표준편차, 0~50). */
+  function spreadOf(pct) {
+    var i, mean = 0, v = 0;
+    for (i = 0; i < FNS.length; i += 1) { mean += pct[FNS[i]]; }
+    mean /= FNS.length;
+    for (i = 0; i < FNS.length; i += 1) { v += Math.pow(pct[FNS[i]] - mean, 2); }
+    return Math.sqrt(v / FNS.length);
+  }
+
+  /* 유형 순위: 내 여덟 기능 점수의 높낮이 모양이 각 유형의 기능 배열
+     (주기능 1 · 부기능 0.75 · 3차기능 0.4 · 열등기능 -0.15, 나머지 0)과
+     얼마나 닮았는지 상관계수(-1~1)로 잽니다. 모든 기능을 똑같이 높게(또는 낮게)
+     고른 몫은 빠지므로, 한쪽으로 몰아 답하면 적합도가 부풀지 않습니다.
+     순위 자체는 가중합 방식과 같습니다. */
   function rankTypes(pct) {
-    var code, st, i, raw, list = [];
+    var code, st, i, f, list = [];
+    var mean = 0, sp = 0;
+    for (i = 0; i < FNS.length; i += 1) { mean += pct[FNS[i]]; }
+    mean /= FNS.length;
+    for (i = 0; i < FNS.length; i += 1) { sp += Math.pow(pct[FNS[i]] - mean, 2); }
+    /* 기능 배열 가중치의 평균은 2/8, 편차 제곱합은 모든 유형이 같습니다. */
+    var wMean = 0, wSS = 0;
+    for (i = 0; i < 4; i += 1) { wMean += STACK_WEIGHT[i]; }
+    wMean /= FNS.length;
+    for (i = 0; i < 4; i += 1) { wSS += Math.pow(STACK_WEIGHT[i] - wMean, 2); }
+    wSS += (FNS.length - 4) * Math.pow(wMean, 2);
     for (code in STACKS) {
       if (!STACKS.hasOwnProperty(code)) { continue; }
       st = STACKS[code];
-      raw = 0;
-      for (i = 0; i < 4; i += 1) { raw += pct[st[i]] * STACK_WEIGHT[i]; }
-      list.push({ code: code, raw: raw });
+      var cov = 0;
+      for (i = 0; i < FNS.length; i += 1) {
+        f = FNS[i];
+        var w = st.indexOf(f) >= 0 ? STACK_WEIGHT[st.indexOf(f)] : 0;
+        cov += (pct[f] - mean) * (w - wMean);
+      }
+      var r = sp > 0 ? cov / Math.sqrt(sp * wSS) : 0;
+      /* 부동소수점 오차로 순위가 흔들리지 않게 소수 여섯째 자리에서 맞춥니다. */
+      list.push({ code: code, raw: Math.round(r * 1e6) / 1e6 });
     }
     list.sort(function (a, b) { return b.raw - a.raw; });
-    /* 이론상 최대 215점(네 자리 모두 100%)·최소 -15점을 0~100%로 옮깁니다. */
     list.forEach(function (t) {
-      t.pct = Math.max(0, Math.min(100, Math.round((t.raw + 15) / 2.3)));
+      t.pct = Math.max(0, Math.min(100, Math.round(t.raw * 100)));
     });
     return list;
   }
@@ -1594,8 +1636,14 @@
     var pct = functionScores();
     var rank = rankTypes(pct);
     var at = atScores();
-    return { fn: pct, rank: rank, at: at, axes: axisList(pct, at) };
+    return { fn: pct, rank: rank, at: at, axes: axisList(pct, at), spread: spreadOf(pct) };
   }
+
+  /* 여덟 기능 점수의 표준편차가 이보다 작으면 응답이 한쪽으로 몰려
+     유형 구분이 흐려진 것으로 보고 안내를 띄웁니다. */
+  var FLAT_SPREAD = 8;
+  function isFlat(s) { return s.spread < FLAT_SPREAD; }
+  var FLAT_MSG = "응답이 대부분 같은 쪽으로 몰려 있어 여덟 기능 사이의 차이가 거의 나지 않았습니다. 아래 유형은 참고로만 봐 주세요. 문장마다 평소의 나와 얼마나 가까운지 조금 더 나눠서 고르면 결과가 뚜렷해집니다.";
 
   function finish() {
     var s = computeAll();
@@ -1627,6 +1675,11 @@
     el("mbti-alias").textContent = t.alias;
     el("mbti-tag").textContent = "“" + t.tag + "”";
     el("mbti-desc").textContent = t.desc;
+
+    /* 응답 쏠림 안내 */
+    var caution = el("mbti-caution");
+    caution.textContent = FLAT_MSG;
+    caution.hidden = !isFlat(s);
 
     /* 다섯 번째 지표 배지 */
     var badge = el("mbti-at-badge");
@@ -1917,6 +1970,7 @@
 
     lines.push("[정통 16성향 테스트 · 56문항 8기능 + A/T 정밀 진단]");
     lines.push(code + atInfo.code + " · " + t.alias + "  (적합도 " + s.rank[0].pct + "%)");
+    if (isFlat(s)) { lines.push("※ " + FLAT_MSG); }
     lines.push("· 다섯 번째 지표: " + atInfo.label + "(" + atInfo.code + ") · 자기확신 " + at.a + "% / 신중 " + at.t + "%");
     lines.push("“" + t.tag + "”");
     lines.push("");
@@ -2057,14 +2111,18 @@
     var rank = rankTypes(pct);
     var want2 = read("type2");
     /* 저장된 1·2순위를 그대로 살립니다(계산 순서가 달라져도 결과가 흔들리지 않도록). */
-    var first = { code: code, pct: parseInt(read("fit"), 10) || rank[0].pct };
+    /* 적합도는 저장된 기능 점수로 다시 계산합니다(예전 방식으로 저장된 값도 새 기준으로 보이도록). */
+    var first = null;
+    for (i = 0; i < rank.length; i += 1) {
+      if (rank[i].code === code) { first = rank[i]; }
+    }
     var second = null;
     for (i = 0; i < rank.length; i += 1) {
       if (rank[i].code === want2) { second = rank[i]; }
     }
     if (!second) { second = (rank[0].code === code ? rank[1] : rank[0]); }
     if (second.code === code) { second = rank[1]; }
-    return { fn: pct, rank: [first, second], at: at, axes: axisList(pct, at) };
+    return { fn: pct, rank: [first, second], at: at, axes: axisList(pct, at), spread: spreadOf(pct) };
   }
 
   /* ── 시작 / 재시작 ─────────────────────────── */
