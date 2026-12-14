@@ -161,6 +161,11 @@
     color: var(--ink-2);
     line-height: 1.7;
   }
+  /* 아주 좁은 화면에서는 줄바꿈을 풀어 마지막 줄에 한 단어만 남지 않게 합니다. */
+  @media (max-width: 370px) {
+    #mp-mbti-app .mbti-lede { text-wrap: balance; }
+    #mp-mbti-app .mbti-lede br { display: none; }
+  }
 
   #mp-mbti-app .mbti-cover-fns {
     display: grid;
@@ -917,7 +922,7 @@
       <p class="mbti-kicker">정밀 진단 · 8가지 심리 기능 + 다섯 번째 지표</p>
       <div class="mbti-cover-emoji" aria-hidden="true">🐰</div>
       <h1 class="mbti-title">최신 성격유형 검사</h1>
-      <p class="mbti-lede">여덟 가지 심리 기능과 마음의 안정까지 5단계로 재어,<br>16가지 성향 중 가장 가까운 유형과<br>자기확신·신중 성향을 함께 알려 드립니다.</p>
+      <p class="mbti-lede">여덟 가지 심리 기능과 마음의 안정까지 5단계로 재어, <br>16가지 성향 중 가장 가까운 유형과 <br>자기확신·신중 성향을 함께 알려 드립니다.</p>
     </div>
 
     <div class="mbti-cover-fns" aria-hidden="true">
