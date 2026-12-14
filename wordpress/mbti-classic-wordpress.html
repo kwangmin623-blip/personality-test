@@ -122,7 +122,7 @@
     </div>
 
     <div class="mbti-section">
-      <h3 class="mbti-h3">다섯 가지 지표 비율<span class="mbti-h3-note">8기능 점수를 네 축으로 다시 묶고, 다섯 번째 축은 마음의 안정을 따로 잰 값입니다.</span></h3>
+      <h3 class="mbti-h3">다섯 가지 지표 비율<span class="mbti-h3-note">네 축은 내 유형과, 그 축의 글자만 반대인 가장 가까운 유형을 견주어 어느 쪽에 얼마나 더 가까운지 나타낸 값입니다. 다섯 번째 축은 마음의 안정을 따로 잰 값입니다.</span></h3>
       <div class="mbti-axes" id="mbti-axes"></div>
     </div>
 
@@ -1558,23 +1558,25 @@
     return list;
   }
 
-  function axisList(pct, at) {
-    var e = pct.Ne + pct.Se + pct.Te + pct.Fe;
-    var introv = pct.Ni + pct.Si + pct.Ti + pct.Fi;
-    var all = e + introv || 1;
-    var sn = pct.Si + pct.Se + pct.Ni + pct.Ne || 1;
-    var tf = pct.Ti + pct.Te + pct.Fi + pct.Fe || 1;
-    var jp = pct.Te + pct.Fe + pct.Ne + pct.Se || 1;
+  /* 네 축 비율: 결과 유형과, 그 축의 글자만 반대인 유형 중 가장 잘 맞는 유형의
+     적합도(상관) 차이로 냅니다. 그래서 막대의 우세 쪽은 언제나 결과 유형의 글자와
+     같고, 차이가 클수록 한쪽으로 기웁니다(최대 95%). code를 주면 그 유형을 기준으로 삼습니다. */
+  function axisList(rank, at, code) {
+    var top = rank[0], i;
+    if (code) {
+      for (i = 0; i < rank.length; i += 1) {
+        if (rank[i].code === code) { top = rank[i]; }
+      }
+    }
 
-    var lefts = [
-      Math.round((e / all) * 100),
-      Math.round(((pct.Si + pct.Se) / sn) * 100),
-      Math.round(((pct.Ti + pct.Te) / tf) * 100),
-      Math.round(((pct.Te + pct.Fe) / jp) * 100)
-    ];
-
-    var list = AXES.slice(0, 4).map(function (a, i) {
-      var lp = lefts[i];
+    var list = AXES.slice(0, 4).map(function (a, k) {
+      var mine = top.code.charAt(k), other = null, j;
+      for (j = 0; j < rank.length; j += 1) {
+        if (rank[j].code.charAt(k) !== mine) { other = rank[j]; break; }
+      }
+      var gap = other ? top.raw - other.raw : 0;
+      var win = gap > 0 ? 50 + Math.max(1, Math.round(45 * Math.min(1, gap))) : 50;
+      var lp = mine === a.l ? win : 100 - win;
       return {
         axis: a,
         left: a.l,
@@ -1583,7 +1585,7 @@
         rightName: a.rName,
         leftPct: lp,
         rightPct: 100 - lp,
-        letter: lp >= 50 ? a.l : a.r
+        letter: mine
       };
     });
 
@@ -1626,7 +1628,7 @@
     var pct = functionScores();
     var rank = rankTypes(pct);
     var at = atScores();
-    return { fn: pct, rank: rank, at: at, axes: axisList(pct, at), spread: spreadOf(pct) };
+    return { fn: pct, rank: rank, at: at, axes: axisList(rank, at), spread: spreadOf(pct) };
   }
 
   /* 여덟 기능 점수의 표준편차가 이보다 작으면 응답이 한쪽으로 몰려
@@ -1850,10 +1852,10 @@
       bar.className = "mbti-axis-bar";
       var li = document.createElement("i");
       li.style.width = x.leftPct + "%";
-      if (x.leftPct >= 50) { li.className = "is-dom"; }
+      if (x.letter === x.left) { li.className = "is-dom"; }
       var ri = document.createElement("i");
       ri.style.width = x.rightPct + "%";
-      if (x.leftPct < 50) { ri.className = "is-dom"; }
+      if (x.letter === x.right) { ri.className = "is-dom"; }
       bar.appendChild(li);
       bar.appendChild(ri);
 
@@ -1861,7 +1863,7 @@
       foot.className = "mbti-axis-head";
       var lf = document.createElement("span");
       lf.className = "mbti-axis-side";
-      if (x.leftPct >= 50) { lf.className += " is-dom"; }
+      if (x.letter === x.left) { lf.className += " is-dom"; }
       var lfb = document.createElement("b");
       lfb.textContent = x.left;
       var lfs = document.createElement("span");
@@ -1871,7 +1873,7 @@
 
       var rf = document.createElement("span");
       rf.className = "mbti-axis-side";
-      if (x.rightPct > 50) { rf.className += " is-dom"; }
+      if (x.letter === x.right) { rf.className += " is-dom"; }
       var rfb = document.createElement("b");
       rfb.textContent = x.right;
       var rfs = document.createElement("span");
@@ -1976,7 +1978,7 @@
     lines.push("");
     lines.push("[다섯 가지 지표 비율]");
     s.axes.forEach(function (x) {
-      var leftWins = x.leftPct >= 50;
+      var leftWins = x.letter === x.left;
       var face = leftWins ? x.leftName : x.rightName;
       var gate = leftWins ? x.rightName : x.leftName;
       var fp = leftWins ? x.leftPct : x.rightPct;
@@ -2112,7 +2114,7 @@
     }
     if (!second) { second = (rank[0].code === code ? rank[1] : rank[0]); }
     if (second.code === code) { second = rank[1]; }
-    return { fn: pct, rank: [first, second], at: at, axes: axisList(pct, at), spread: spreadOf(pct) };
+    return { fn: pct, rank: [first, second], at: at, axes: axisList(rank, at, code), spread: spreadOf(pct) };
   }
 
   /* ── 시작 / 재시작 ─────────────────────────── */
